@@ -68,4 +68,38 @@ class FabricItem(Item):
         pygame.draw.rect(surface, (232, 190, 110), (x - size // 2, y - size // 4, size // 3, size // 2), border_radius = 6)
         pygame.draw.line(surface, (250, 235, 210), (x - size // 2 + 4, y), (x + size // 2 - 4, y), 1)
         
+class PaperItem(Item):
+    def care_tip(self):
+        return "Paper hates water. Mend it with mulberry paper and rice paste."
+    
+    def draw(self, surface, x, y, size):        # envelope
+        pygame.draw.rect(surface, (240, 228, 200), (x - size // 2, y - size // 3, size, size * 2 // 3))
+        pygame.draw.line(surface, (170, 140, 110), (x - size // 2, y - size // 3), (x , y + 2), 2)
+        pygame.draw.line(surface, (170, 140, 110), (x + size // 2, y - size // 3), (x, y + 2), 2)
         
+class WoodItem(Item):
+    def care_tip(self):
+        return "Wood cracks along its grain, glue it and let it rest"
+    def draw(self, surface, x, y, size):        # a dark wooden box with 3 pearl dots on the lid
+        pygame.draw.rect(surface, (92, 58, 40), (x - size // 2, y - size // 3, size, size * 2 // 3), border_radius = 5)
+        pygame.draw.line(surface, (60, 38, 28), (x - size // 2, y - size // 8), (x + size // 2, y - size // 8), 2)
+        for dot in (-1, 0, 1):
+            pygame.draw.circle(surface, (235, 235, 245), (x + dot * size // 5, y - size // 4), max(2, size // 16))
+            
+class CeramicItem(Item):
+    def care_tip(self):
+        return "Clay chips easily. If it holds food, only use food_ safe materials."
+    def draw(self, surface, x, y, size):        # round clay jar with a lid
+        pygame.draw.ellipse(surface, (140, 78, 52), (x - size // 2, y - size // 3, size, size * 3 // 4))
+        pygame.draw.rect(surface, (110, 60, 40), (x - size // 4, y - size // 2, size // 2, size // 6), border_radius = 3)
+        
+class MetalItem(Item):
+    def care_tip(self):
+        return "Metal rusts and tarnishes. Clean it slowly, do not scratch it."
+    def draw(self, surface, x, y, size):        # a gear with teeth all around it
+        for i in range(8):
+            angle = i * math.pi / 4
+            tooth = (x + math.cos(angle) * size * 0.4, y + math.sin(angle) * size * 0.4)
+            pygame.draw.circle(surface, (170, 170, 175), tooth, size // 8)
+        pygame.draw.circle(surface, (185, 185, 190), (x, y), size * 2 // 5)
+        pygame.draw.circle(surface, (90, 70, 60), (x, y), size // 7)
