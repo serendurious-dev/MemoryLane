@@ -150,3 +150,39 @@ class Tool:                                     # One tool on the workbench
     def action(self):
         return f"You use the {self.name.lower()}."
 
+class GluingTool(Tool):
+    def action(self):
+        return f"You spread a thin line of {self.name.lower()} and hold it still."
+    
+class SewingTool(Tool):
+    def action(self):
+        return f"You take the {self.name.lower()} and sew, one small stitch at a time."
+class CleaningTool(Tool):
+    def action(self):
+        return f"You take the {self.name.lower()}, and the dust lifts away."
+    
+class MechanicalTool(Tool):
+    def action(self):
+        return f"You lean in close with the {self.name.lower()}, and something inside goes click."
+    
+class FinishingTool(Tool):
+    def action(self):
+        return f"You finish it carefully with the {self.name.lower()}."
+    
+# Coonecrs the group in game_data.json to the class
+
+TOOL_CLASSES = {
+    "Gluing": GluingTool,
+    "Sewing": SewingTool,
+    "Cleaning": CleaningTool,
+    "Mechanical": MechanicalTool,
+    "Finishing": FinishingTool,
+}
+
+def load_tools():                           # read the tools and return a dictionary
+    tools = {}
+    for entry in read_data("tools"):
+        tool_class = TOOL_CLASSES[entry["group"]]
+        tool = tool_class(entry["id"], entry["name"], entry["stock"])
+        tools[tool.tool_id] = tool
+    return tools
