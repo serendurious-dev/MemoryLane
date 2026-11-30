@@ -103,3 +103,50 @@ class MetalItem(Item):
             pygame.draw.circle(surface, (170, 170, 175), tooth, size // 8)
         pygame.draw.circle(surface, (185, 185, 190), (x, y), size * 2 // 5)
         pygame.draw.circle(surface, (90, 70, 60), (x, y), size // 7)
+        
+# Coonects the class writen in game_data.json to the real claa
+
+ITEM_CLASSES = {
+    "MechanicalItem": MechanicalItem,
+    "FabricItem": FabricItem,
+    "PaperItem": PaperItem,
+    "WoodItem": WoodItem,
+    "CeramicItem": CeramicItem,
+    "MetalItem": MetalItem,
+}
+
+def load_items():                               # to read the items and return a dictionary
+    items = {}
+    for entry in read_data("Items"):
+        item_class = ITEM_CLASSES[entry["class"]]
+        item = item_class(entry["id"], entry["name"], entry["description"])
+        items[item.item_id] = item
+    return items
+
+# Tools
+
+class Tool:                                     # One tool on the workbench
+    def __init__(self, tool_id, name, stock):
+        self,tool_id = tool_id
+        self.name = name
+        self.stock = stock                      # the underscore- you shouldn't touch it directly, use the methods below
+        
+    @property
+    def stock(self):
+        return self._stock
+    
+    @stock.setter
+    def stock(self, amount):                    # only used when loading a save
+        if not isinstance(amount, int) or amount < 0:
+            raise ValueError(f"Bad stock for {self.name}: {amount}")
+        self._stock = amount
+        
+    def use(self):
+        if self._stock <= 0:
+            raise NotEnoughMaterials(self)
+        self._stock -= 1
+    def refill(self, amount):
+        self._stock += amount
+    def action(self):
+        return f"You use the {self.name.lower()}."
+
