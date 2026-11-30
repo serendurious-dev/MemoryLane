@@ -209,8 +209,92 @@ class Inventory:                            # The shop's toolbox: inventory chec
     def stock_counts(self):                 #for save file, how many tools are left
         return {tool_id: tool.stock for tool_id, tool in self.tools.items()}
     
-    def load_counts(self.counts):
+    def load_counts(self, counts):
         for tool_id, amount in counts.items():
             self.tools[tool_id].stock = amount
 
 # Customers and stories
+
+class Customer:                             # The customer
+    def __init__(self, name, age, about, look):
+        self.name = name
+        self.age = age
+        self.about = about
+        self.look = look                    # hairstyle and skin color used to draw them
+        
+    def __str__(self):
+        return f"{self.name}, {self.age}"
+    
+class Story:                                # One visit~ a customer walks in with their object, whhat is broken, and how it can end
+    
+    def __init__(self, data):
+        self.story_id = data["id"]
+        self.object_id = data["object"]
+        self.title = data["title"]
+        person = data["customer"]
+        self.customer = Customer(person["name"], person["age"], person["about"], person["look"])
+        self.wish = data["wish"]
+        self.lines = data["wish"]
+        self.lines= data["story"]
+        self.linked = data.get("linked")    # the story that's linked with each other i.e Kluen and Dao
+        self.damages = data["damages"]
+        self.finishing_touch = data["finishing_touch"]
+        self.endings= data["endings"]
+        
+    def lines_to_show(self, mended_ids):    # The story lines
+        lines = list(self.lines)
+        if self.linked and self.linked["if_mended"] in mended_ids:
+            lines.append(self.linked["ectra_line"])
+        return lines
+    
+    def shuffled_choices(self, part_number):      # 3 choices for one damaged part, in random order
+        choices = list(self.damages[part_number]["choices"])
+        random.shuffle(choices)
+        return choices
+    
+def load_stories():                        # Read the story and return the dictionary
+    stories = {}
+    for entry in read_data("stories"):
+        story = Story(entry)
+        stories[story.story_id] = story
+    return stories
+
+def story_queue(stories, seen_ids):         # a generator that gives one story at a time- only stories the player hasn't played yet
+    unseen = [story for story in stories.value() if story.story_id not in seen_ids]
+    random.shuffle(unseen)
+    for story in unseen:
+        yield story
+
+def typewriter(text):                       # a generator that is used for showing someone typing
+    for end in range(2, len(text) + 2, 2):
+        yield text[:end]
+        
+def reaction_for(score, reactions):         # the reactions are sorted from the highest min_score down, so the first match wins
+    for reaction in reactions:
+        if score >= reaction["min_score"]:
+            return reaction
+        
+def payment_for(score):                     # how many coins a customer pays- better repair gets paid more (0 to 20)
+    return score // 5
+
+def add_to_ledger(customer_name, object_id, score, reaction_name, best_choices):
+    """Add one row to save/repairs.csv, and the shop ledger chart reads the file later"""
+    os.makedirs(SAVE_FOLDER, exist_ok = True)
+    is_new_file = not os.path.exists(LEDGER_FILE)
+    with open(LEDGER_FILE, "a", newline= "", encoding= "utf-8") as file:
+        writer = csv.writer(file)
+        if is_new_file:
+            writer.writerow(["customer", "object", "score", "reaction", "best_choices"])
+        writer.writerow([customer_name, object_id, score, reaction_name. best_choices])
+        
+def log_repair(repair_function):             # a decorator- prints ledger line and write it to repairs.csv after every repair
+    def wrapper(shop, story, picked_choices, finishing_choice):
+        result = repair_function(shop, story, picked_choices, finishing_choice)
+        score, reaction, ending = result
+        print(f"[Ledger] {story.customer.name} | {story.object_id} | {score} points | {reaction['name']}")
+        best_choices = len([choice for choice in picked_choices if choice["points"] == 30])
+        add_to_ledger(story.customer.name, story.object_id, score, reaction["name"], best_choices)
+        return result
+    return wrapper
+
+# The shop
