@@ -186,3 +186,31 @@ def load_tools():                           # read the tools and return a dictio
         tool = tool_class(entry["id"], entry["name"], entry["stock"])
         tools[tool.tool_id] = tool
     return tools
+
+class Inventory:                            # The shop's toolbox: inventory check
+    def __init__(self):
+        self.tools = load_tools()           # tool id -> Tool object
+    def get(self, tool_id):
+        return self.tools[tool_id]
+    def check(self, picked_choices):        # stop before even starting, if not enough tool of these choices are available
+        needed = {}                         # tool id -> how many times these choices uses it
+        for choice in picked_choices:
+            for tool_id in choice["tools"]:
+                needed[tool_id] = needed.get(tool_id, 0) + 1
+                
+        for tool_id, amount in needed.items():
+            if self.tools[tool_id].stock < amount:
+                raise NotEnoughMaterials(self.tools[tool_id])
+            
+    def use_for(self, choice):              # use up one of every tool this choice needs
+        for tool_id in choice["tools"]:
+            self.tools[tool_id].use()
+            
+    def stock_counts(self):                 #for save file, how many tools are left
+        return {tool_id: tool.stock for tool_id, tool in self.tools.items()}
+    
+    def load_counts(self.counts):
+        for tool_id, amount in counts.items():
+            self.tools[tool_id].stock = amount
+
+# Customers and stories
