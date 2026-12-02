@@ -331,4 +331,39 @@ class Shop:                                 # The little lantern that holds the 
     
     @log_repair
     def repair(self, story, picked_choices, finishing_choice):
+        """use the tools, calculate the score, and return (score, reaction, ending)"""
+        self.inventory.check(picked_choices)
+        score = 0
+        for choice in picked_choices:
+            self.inventory.use_for(choice)
+            score += choice["points"]
+        score += finishing_choice["points"]
         
+        reaction = reaction_for(score, self.reactions)
+        ending = story.endings[reaction["id"]]
+        self.coins += payment_for(score)
+        
+        # The lantern glows warmer the first time a memory is well kept (60+ ponts)
+        # If the player has already seen this story, the lantern doesn't glow again
+        
+        old_best = self.shelf.get(story.story_id, {"best": 0})["best"]
+        if score >= 60 and old_best < 60:
+            self.lantern += 1
+            
+        self.seen_ids.add(story.story_id)
+        self.save_to_shelf(story.story_id, score, reaction["id"])
+        return score, reaction, ending
+    
+    def save_to_shelf(self, story_id, score, reaction_id):
+        if story_id not in self.shelf:
+            self.shelf[story_id] = {"best": 0, "endings": set()}
+        self.shelf[story_id]["best"] = max(self.shelf[story_id]["best"], score)
+        self.shelf[story_id]["endings"].add(reaction_id)
+        
+    def shelf_sorted(self):                    # shelf entries with the best repairs first
+        return sorted(self.shelf.items(), key=lambda entry: entry[1] ["best"], reverse=True)
+    
+    def perfect_repairs(self):                  # only the stories where the customers hwre overjoyed
+        return list(filter(lambda story_id: "overjoyed" in self.shelf[story_id]["endings"], self.shelf))
+    
+    # Saving and loading
