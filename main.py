@@ -298,3 +298,37 @@ def log_repair(repair_function):             # a decorator- prints ledger line a
     return wrapper
 
 # The shop
+
+class Shop:                                 # The little lantern that holds the toolbox, the stories, and the memory self
+    def __init__(self):
+        self.items = load_items()
+        self.inventory = Inventory()
+        self.stories = load_stories()
+        self.reactions = read_data("reactions")
+        self.seen_ids = set()                       # story ids that have been played
+        self.shelf = {}
+        self.lantern = 0                            # glows warmer with every happy customer
+        self.coins = START_COINS
+        self.queue = story_queue(self.stories, self.seen_ids)
+        
+    def next_customer(self):                        # next unseen story, or None if all stories have been played
+        return next(self.queue, None)
+    
+    def returning_customer(self):
+        """sometimes a customer who wasn't completely satiesfied with your work, comes back, to let you try again"""
+        not_happy = [story_id for story_id in self.shelf if self.shelf[story_id]["best"] < 80]
+        all_seen = len(self.seen_ids) == len(self.stories)
+        if not_happy and (all_seen or random.random() < 0.25):
+            return self.stories[random.choice(not_happy)]
+        return None
+    
+    def order_more(self, tool_id, amount = 5):                 # order more of a tool, if the shop has been paid, return false if the neighbour lent it
+        self.inventory.get(tool_id).refill(amount)
+        if self.coins >= ORDER_COST:
+            self.coins -= ORDER_COST
+            return True
+        return False                                           # not enough coins, but the game never gets stuck
+    
+    @log_repair
+    def repair(self, story, picked_choices, finishing_choice):
+        
