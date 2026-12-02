@@ -367,3 +367,53 @@ class Shop:                                 # The little lantern that holds the 
         return list(filter(lambda story_id: "overjoyed" in self.shelf[story_id]["endings"], self.shelf))
     
     # Saving and loading
+    
+    def save_game(self):
+        shelf_for_file = {}
+        for story_id, record in self.shelf.items():
+            shelf_for_file[story_id] = {"best": record["best"], "endings": sorted(record["endings"])}
+            
+        progress = {
+            "seen_ids": sorted(self.seen_ids),
+            "shelf": shelf_for_file,
+            "lantern": self.lantern,
+            "coins": self.coins,
+            "stock": self.inventory.stock_counts(),
+        }
+        os.makedirs(SAVE_FOLDER, exist_ok=True)
+        with open(PROGRESS_FILE, "w", encoding="utf-8") as file:
+            json.dump(progress, file, indent = 2)
+            
+    def load_game(self):
+        if not os.path.exists(PROGRESS_FILE):
+            return False
+        try:
+            with open(PROGRESS_FILE, "r", encoding="utf-8") as file:
+                progress = json.load(file)
+            self.seen_ids = set(progress["seen_ids"])
+            self.shelf = {}
+            for story_id, record in progress["shelf"].items():
+                self.shelf[story_id] = {"best": record["best"], "endings": set(record["endings"])}
+            self.lantern = progress["lantern"]
+            self.coins = progress["coins"]
+            self.inventory.load_counts(progress["stock"])
+        except (json.JSONDecodeError, KeyError, ValueError, TypeError, AttributeError):
+            raise SaveFileError("The save file is damaged, so a new game will start.")
+        
+        # The old queue still has every story it, so make a new one without the seen ones
+        self.queue = story_queue(self.stories, self.seen_ids)
+        return True
+    
+# The pygame screens
+
+WIDTH = 1280
+HEIGHT = 720
+
+CREAM= (250, 243, 230)
+INK = (60, 45, 35)
+SOFT_INK = (130, 110, 95)
+GOLD = (190, 135, 50)
+LIGHT = (250, 232, 200)                     # Text on the dark wood and the evening sky
+WARM = (255, 200, 130)                      # lamp and lantern light
+BUTTON = (240, 226, 200)
+BUTTON_HOVER = (255, 222, 160)
