@@ -795,3 +795,188 @@ SHIRTS = [(86, 112, 146), (150, 76, 72), (88, 124, 100), (188, 150, 96), (120, 9
 TROUSERS = [(54, 52, 62), (70, 62, 54), (44, 54, 72)]
 HAIR_COLORS = [(36, 28, 26), (62, 42, 32), (24, 22, 26)]
 OUTFITS = ["sweater", "shirt", "cardigan"]
+
+def shade(color, amount):
+    return tuple(min(255, int(c * amount)) for c in tuple)
+
+def mix(color_a, color_b, part_b):          # blending colors- part b = 0.25, meaning 75% of a and 25% of b
+    return tuple(int(a + (b - a) * part_b) for a , b in zip(color_a, color_b))
+
+class Character:                            # customers
+    def __init__(self, x, floor_y, skin, hair_color, hair_style, shirt, trousers):
+        self.x = x
+        self.floor_y = floor_y          # y where their feet touch the floor
+        self.target_x = x
+        self.skin = skin
+        self.hair_color = hair_color
+        self.hair_style = hair_style
+        self.shirt = shirt
+        self.trousers= trousers
+        self.outfit = "sweater"
+        self.tall = 0
+        self.broad = 24
+        self.glasses = False
+        self.facing = -1                            # -1 = looking left, 1 = looking right
+        self.steps = 0
+        self.moving = False
+        self.blink_time = random.randint(0, 4000)               # so that people do not blink at the same time
+        self.shoulder_y = floor_y - 188
+    def walf_to(self, x):
+        self.target_x = x
+    def is_walking(self):
+        return abs(self.target_x - self.x) > 2
+    def update(self):                               # take one step towards target x
+        self.moving = self.is_walkin()
+        if self.moving:
+            if self.target_x > self.x:
+                self.facing = 1
+            else:
+                self.facing = -1
+            self.x += self.facing * 2
+            self.steps += 1
+            
+    def draw(self, surface):
+        x = int(self.x)
+        y = self.floor_y
+        ticks = pygame.time.get_ticks()
+        swing = 0
+        breath = 0
+        if self.moving:
+            swing = int(math.sin(self.steps * 0.2) * 11)
+        else:
+            breath = round(math.sin(ticks + self.blink_time) / 700)             # standing still yet breathing
+        hip = y - 104 - self.tall // 2
+        shoulder = y - 188 - self.tall - breath
+        waist = shoulder + 56
+        head_y = y - 218- self.tall - breathw = self.broad
+        w = self.broad
+        self.shoulder_y = shoulder                                              # the owner's apron uses this
+        draw_shadow(surface, x, y -3, 76, 14)
+        
+        # hair
+        if self.hair_style == "long": pygame.draw.polygon(surface, shade(self.hair_color, 0.8), [(x - 19, head_y - 12), (x + 19, head_y - 12), (x + 22, shoulder + 34), (x + 12, shoulder + 40), (x - 12, shoulder + 40), (x - 22, shoulder + 34)])
+        
+        # legs
+        for side in (-1, 1):
+            top = (x + side * 9, hip)
+            foot = (x + side * 9 + side * swing, y - 8)
+            pygame.draw.line(surface, self.trousers, top, foot, 15)
+            pygame.draw.line(surface, shade(self.trousers, 0.75), (top[0] + 5, hip + 4), (foot[0] + 5, foot[1]), 3)
+            toe = foot[0] + self.facing * 9
+            pygame.draw.polygon(surface, (40, 32, 30), [(foot[0] - 8, y - 12), (foot[0] + 8, y - 12), (toe + 5, y - 6), (toe + 4, y - 1), (foot[0] - 9, y - 1)])
+            pygame.draw.line(surface, (24, 20, 20), (foot[0] - 9, y - 1), (toe + 4, y - 1), 2)       # sole
+            
+        # body
+        body = [(x - w, shoulder + 5), (x - w + 4, shoulder), (x + w - 4, shoulder), (x + w, shoulder + 5), (x + w - 6, waist), (x + w - 4, hip + 8), (x - w + 4, hip + 8), (x - w + 6, waist)]
+        pygame.draw.polygon(surface, self.shirt, body)
+        pygame.draw.polygon(surface, shade(self.shirt, 0.82), [(x + w // 3, shoulder), (x + w - 4, shoulder), (x + w, shoulder + 5), (x + w - 6, waist), (x + w - 4, hip + 8), (x + w // 3, hip + 8)])
+        pygame.draw.line(surface, shade(self.shirt, 0.7), (x - w + 4, hip + 6), (x + w - 4, hip + 6), 3)          # hem
+        pygame.draw.ellipse(surface, self.skin, (x - 8, shoulder - 3, 16, 11))                                   # neckline
+        if self.outfit == "shirt":                                  # a collar and buttons
+            pygame.draw.polygon(surface, shade(self.shirt, 1.2), [(x - 10, shoulder - 2), (x, shoulder + 9), (x - 4, shoulder + 12)])
+            pygame.draw.polygon(surface, shade(self.shirt, 1.2), [(x + 10, shoulder - 2), (x, shoulder + 9), (x + 4, shoulder + 12)])
+            for b in range(4):
+                pygame.draw.circle(surface, shade(self.shirt, 0.65), (x, shoulder + 18 + b * 17), 2)
+        elif self.outfit == "cardigan":                             # an open cardigan over a plain top
+            pygame.draw.polygon(surface, (226, 216, 198), [(x - 7, shoulder + 2), (x + 7, shoulder + 2), (x + 5, hip + 5), (x - 5, hip + 5)])
+            pygame.draw.line(surface, shade(self.shirt, 0.7), (x - 7, shoulder + 3), (x - 5, hip + 6), 2)
+            pygame.draw.line(surface, shade(self.shirt, 0.7), (x + 7, shoulder + 3), (x + 5, hip + 6), 2)
+        else:                                                       # a knitted sweater
+            pygame.draw.arc(surface, shade(self.shirt, 0.75), (x - 10, shoulder - 6, 20, 16), math.pi, 2 * math.pi, 3)
+            
+        # arm
+        for side in (-1, 1):
+            color = self.shirt if side == -1 else shade(self.shirt, 0.85)
+            arm_top = (x + side * (w - 5), shoulder + 6)
+            elbow = (x + side * (w + 3), shoulder + 50)
+            wrist = (x + side * (w - 1) - side * swing // 2, shoulder + 86)
+            pygame.draw.line(surface, color, arm_top, elbow, 13)
+            pygame.draw.circle(surface, color, elbow, 6)
+            pygame.draw.line(surface, color, elbow, wrist, 11)
+            pygame.draw.circle(surface, color, arm_top, 7)
+            pygame.draw.line(surface, shade(self.shirt, 0.7), (wrist[0] - 5, wrist[1] - 3), (wrist[0] + 5, wrist[1] - 3), 3)   # cuff
+            pygame.draw.ellipse(surface, self.skin, (wrist[0] - 5, wrist[1] - 1, 10, 13))                                       # hand
+            pygame.draw.line(surface, shade(self.skin, 0.8), (wrist[0] - side * 3, wrist[1] + 2), (wrist[0] - side * 4, wrist[1] + 8), 2)  # thumb
+
+        # neck
+        pygame.draw.rect(surface, self.skin, (x - 6, head_y + 12, 12, shoulder - head_y - 10))
+        pygame.draw.ellipse(surface, shade(self.skin, 0.82), (x - 6, head_y + 12, 12, 7))
+
+        # ears
+        for side in (-1, 1):
+            pygame.draw.ellipse(surface, shade(self.skin, 0.9), (x + side * 15 - 3, head_y - 4, 6, 11))
+        pygame.draw.ellipse(surface, shade(self.skin, 0.85), (x - 15, head_y - 20, 30, 38))
+        pygame.draw.ellipse(surface, self.skin, (x - 15, head_y - 20, 27, 37))
+        blush = mix(self.skin, (220, 110, 100), 0.18)
+        eye_x = x + self.facing * 2
+        for side in (-1, 1):
+            pygame.draw.circle(surface, blush, (eye_x + side * 8, head_y + 7), 4)
+
+        blinking = (ticks + self.blink_time) % 4000 < 140          # a short blink every 4 seconds
+        for side in (-1, 1):
+            ex = eye_x + side * 6
+            if blinking:
+                pygame.draw.line(surface, (50, 36, 32), (ex - 3, head_y), (ex + 2, head_y), 1)
+            else:
+                pygame.draw.ellipse(surface, (250, 246, 240), (ex - 3, head_y - 2, 6, 5))          # white of the eye
+                pygame.draw.circle(surface, (46, 34, 30), (ex + self.facing, head_y), 2)           # the dark part
+                pygame.draw.line(surface, (40, 30, 28), (ex - 3, head_y - 3), (ex + 3, head_y - 3), 1)   # lash line
+            pygame.draw.arc(surface, shade(self.hair_color, 1.1), (ex - 4, head_y - 10, 9, 6), math.pi * 0.15, math.pi * 0.85, 2)  # brows
+        pygame.draw.line(surface, shade(self.skin, 0.78), (eye_x + self.facing, head_y + 2), (eye_x + self.facing * 2, head_y + 7), 2)  # nose
+        pygame.draw.arc(surface, mix(self.skin, (120, 50, 50), 0.45), (eye_x - 3, head_y + 9, 7, 5), math.pi * 1.15, math.pi * 1.85, 1)  # a small smile
+        if self.glasses:
+            for side in (-1, 1):
+                pygame.draw.circle(surface, (120, 100, 80), (eye_x + side * 6, head_y), 5, 1)
+            pygame.draw.line(surface, (120, 100, 80), (eye_x - 1, head_y), (eye_x + 1, head_y), 1)
+
+        self.draw_hair(surface, x, head_y, shoulder)
+
+    def draw_hair(self, surface, x, head_y, shoulder):
+        hair = self.hair_color
+        light = shade(hair, 1.6) if sum(hair) < 300 else shade(hair, 1.1)    # the shine on top
+        if self.hair_style == "beanie":
+            pygame.draw.polygon(surface, hair, [(x - 16, head_y - 6), (x - 18, head_y + 4), (x - 13, head_y + 2)])   # bits of hair
+            pygame.draw.polygon(surface, hair, [(x + 16, head_y - 6), (x + 18, head_y + 4), (x + 13, head_y + 2)])
+            pygame.draw.ellipse(surface, (150, 70, 60), (x - 18, head_y - 34, 36, 30))
+            pygame.draw.rect(surface, (122, 56, 48), (x - 18, head_y - 16, 36, 8), border_radius=3)
+            for rib in range(-14, 16, 5):
+                pygame.draw.line(surface, (104, 46, 40), (x + rib, head_y - 15), (x + rib, head_y - 9))
+            return
+
+        pygame.draw.ellipse(surface, hair, (x - 17, head_y - 25, 34, 22))                     # top of the head
+        fringe = [(x - 17, head_y - 14), (x - 16, head_y - 2), (x - 9, head_y - 10), (x - 2, head_y - 8), (x + 7, head_y - 12), (x + 16, head_y - 3), (x + 17, head_y - 14)]
+        pygame.draw.polygon(surface, hair, fringe)
+        pygame.draw.arc(surface, light, (x - 13, head_y - 22, 20, 14), math.pi * 0.55, math.pi * 0.95, 2)
+
+        if self.hair_style == "long":           # locks of hair falling over the shoulders in front
+            for side in (-1, 1):
+                pygame.draw.polygon(surface, hair, [(x + side * 17, head_y - 10), (x + side * 13, head_y + 4),
+                                                    (x + side * 15, shoulder + 30), (x + side * 22, shoulder + 26), (x + side * 19, head_y - 4)])
+        elif self.hair_style == "bun":
+            pygame.draw.circle(surface, hair, (x, head_y - 27), 10)
+            pygame.draw.arc(surface, light, (x - 7, head_y - 35, 12, 12), math.pi * 0.5, math.pi, 2)
+            pygame.draw.line(surface, shade(hair, 0.6), (x - 6, head_y - 20), (x + 6, head_y - 20), 2)      # hair tie
+        else:                                   # short hair
+            for side in (-1, 1):
+                pygame.draw.polygon(surface, hair, [(x + side * 17, head_y - 12), (x + side * 17, head_y - 1), (x + side * 13, head_y - 8)])
+                
+class Owner(Character):                         # You, the owner of the shop, same as customer, just with apron
+    def move(self, direction):
+        """Walk with the arroy keys where direction is.... lwdt = -1, 0 = stand still and 1 = right"""
+        self.moving = direction != 0
+        if self.moving:
+            self.facing = direction
+            self.x = min(max(self.x + direction * 3, 60), 900)
+            self.steps += 1
+            
+    def draw(self, surface):
+        super().draw(surface)
+        x = int(self.x)
+        top = self.shoulder_y + 10
+        apron = (226, 214, 190)
+        pygame.draw.polygon(surface, apron, [(x - 15, top), (x + 15, top), (x + 19, top + 96), (x - 19, top + 96)])                     # apron
+        pygame.draw.line(surface, shade(apron, 0.85), (x + 6, top + 2), (x + 10, top + 95), 4)
+        pygame.draw.rect(surface, shade(apron, 0.9), (x - 10, top + 46, 20, 16), 2)                                 # pocket
+        pygame.draw.line(surface, apron, (x - 15, top), (x - 9, top - 12), 3)                                     # straps
+        pygame.draw.line(surface, apron, (x + 15, top), (x + 9, top - 12), 3)
+        pygame.draw.line(surface, shade(apron, 0.8), (x - 22, top + 46), (x + 22, top + 46), 2)                    # tie at the waist
