@@ -413,7 +413,385 @@ CREAM= (250, 243, 230)
 INK = (60, 45, 35)
 SOFT_INK = (130, 110, 95)
 GOLD = (190, 135, 50)
-LIGHT = (250, 232, 200)                     # Text on the dark wood and the evening sky
+LIGHT = (250, 232, 200)             # Text on the dark wood and the evening sky
 WARM = (255, 200, 130)                      # lamp and lantern light
 BUTTON = (240, 226, 200)
 BUTTON_HOVER = (255, 222, 160)
+
+def wrap_text(text, font, max_width):           # split texts into lines so that it fits each max_width
+    lines = []
+    line = ""
+    for word in text.split(" "):
+        if line and font.size(line + word) [0] > max_width:
+            lines.append(line)
+            line = ""
+        line += word + " "
+    lines.append(line)
+    return lines
+
+def draw_wrapped(screen, text, font, color, x, y, max_width):       # draw texts on several lines and returns y under the last line
+    for line in wrap_text(text, font, max_width):
+        screen.blit(font.render(line, True, color), (x, y))
+        y += font.get_linesize()
+    return y
+
+def draw_gradient(surface, top_color, bottom_color, rect):
+    """Fill rect with color that slowly changes from topcolor to bottomcolor"""
+    x, y, width, height = rect
+    for i in range(height):
+        t = i/height
+        color = [int(top_color[c] + (bottom_color[c] - top_color[c]) * t) for c in range(3)]
+        pygame.draw.linr(surface, color, (x, y + i), (x + width - 1, y + 1))
+        
+def draw_glow(surface, color, center, radius, strength = 0.5):             # soft light that gets brighter towards the mioddle, added on top
+    glow = pygame.Surface((radius * 2, radius * 2))
+    for r in range(radius, 0, -3):
+        k = strength *  ( 1 - r / radius) ** 3
+        pygame.draw.circle(glow, (int(color[0] * k), int(color[1] * k), int(color[2] * k)), (radius, radius), r)
+    surface.blit(glow, (center[0] - radius, center[1] - radius), special_flags = pygame.BLEND_RGB_ADD) 
+    
+def draw_card(surface, rect):
+    """A sheet of paper with a shadow under it. The story text is written on it."""
+    x, y, width, height = rect
+    pygame.draw.rect(surface, (35, 24, 20), (x + 5, y + 7, width, height), border_radius=10)
+    pygame.draw.rect(surface, CREAM, rect, border_radius=10)
+    pygame.draw.rect(surface, (215, 192, 160), rect, 2, border_radius=10)
+
+
+def draw_shelf_things(surface, y, color):       # Little shapes of mended things standing on a shelf
+    for i in range(10):
+        x = 40 + i * 92
+        kind = i % 4
+        if kind == 0:       # jar
+            pygame.draw.ellipse(surface, color, (x, y - 38, 34, 38))
+            pygame.draw.rect(surface, color, (x + 9, y - 46, 16, 10))
+        elif kind == 1:     # books
+            for b in range(3):
+                pygame.draw.rect(surface, color, (x + b * 12, y - 40 + b * 4, 10, 40 - b * 4))
+        elif kind == 2:     # clock
+            pygame.draw.circle(surface, color, (x + 18, y - 20), 18)
+            pygame.draw.line(surface, (90, 62, 46), (x + 18, y - 20), (x + 18, y - 32), 2)
+            pygame.draw.line(surface, (90, 62, 46), (x + 18, y - 20), (x + 26, y - 20), 2)
+        else:               # teddy
+            pygame.draw.circle(surface, color, (x + 18, y - 14), 14)
+            pygame.draw.circle(surface, color, (x + 18, y - 34), 10)
+            pygame.draw.circle(surface, color, (x + 10, y - 42), 4)
+            pygame.draw.circle(surface, color, (x + 26, y - 42), 4)
+
+
+def make_street(font):                          # The title picture- The Little Lantern on Memory Lane at dusk
+    street = pygame.Surface((WIDTH, HEIGHT))
+    dots = random.Random(7)             # its own random, so the stars are in the same place every time
+
+    draw_gradient(street, (28, 28, 60), (228, 142, 104), (0, 0, WIDTH, 480))     # evening sky
+    for i in range(40):
+        pygame.draw.circle(street, (235, 225, 210), (dots.randint(0, WIDTH), dots.randint(0, 200)), 1)
+
+    # houses far away, with a few lit windows
+    for x, width, height in [(0, 150, 150), (140, 120, 210), (700, 140, 190), (830, 130, 140)]:
+        pygame.draw.rect(street, (58, 44, 66), (x, 480 - height, width, height))
+        pygame.draw.rect(street, (240, 180, 110), (x + 30, 500 - height, 16, 20))
+
+    # the street
+    pygame.draw.rect(street, (48, 40, 50), (0, 480, WIDTH, HEIGHT - 480))
+    for row in range(6):
+        for col in range(14):
+            x = col * 72 + (row % 2) * 36 + dots.randint(-6, 6)
+            pygame.draw.ellipse(street, (60, 50, 60), (x, 495 + row * 38, 58, 24))
+
+    # the shop: roof, wall, sign, window, door
+    pygame.draw.polygon(street, (54, 36, 40), [(232, 222), (728, 222), (696, 180), (264, 180)])
+    pygame.draw.rect(street, (98, 66, 50), (250, 222, 460, 258))
+    pygame.draw.rect(street, (58, 38, 30), (330, 234, 300, 42), border_radius=6)
+    pygame.draw.rect(street, GOLD, (330, 234, 300, 42), 2, border_radius=6)
+    sign = font.render("The Little Lantern", True, (240, 200, 120))
+    street.blit(sign, (480 - sign.get_width() // 2, 255 - sign.get_height() // 2))
+
+    draw_gradient(street, (255, 216, 146), (232, 146, 84), (285, 295, 250, 165))   # warm window
+    street.set_clip((285, 295, 250, 165))                                           # only draw inside the window
+    draw_shelf_things(street, 372, (150, 92, 60))
+    draw_shelf_things(street, 455, (150, 92, 60))
+    street.set_clip(None)
+    pygame.draw.line(street, (120, 74, 50), (285, 372), (535, 372), 4)               # window shelf
+    pygame.draw.rect(street, (60, 40, 32), (285, 295, 250, 165), 6)                  # window frame
+    pygame.draw.line(street, (60, 40, 32), (410, 295), (410, 460), 4)
+
+    pygame.draw.rect(street, (74, 48, 38), (575, 300, 100, 180))                     # door
+    pygame.draw.rect(street, (240, 170, 100), (598, 318, 54, 44))
+    pygame.draw.circle(street, GOLD, (660, 400), 5)
+
+    draw_glow(street, WARM, (410, 470), 170, 0.35)                                   # window light on the street
+    pygame.draw.line(street, (40, 28, 24), (710, 290), (742, 290), 4)                # lantern bracket
+    return street
+
+def draw_shadow(surface, x, y, width, height):
+    shadow = pygame.Surface((width, height), pygame.SRCALPHA)
+    for i in range(4):
+        pygame.draw.ellipse(shadow, (20, 12, 10, 26), (i * width // 10, i * height // 10, width - i * width // 5, height - i * height // 5))
+    surface.blit(shadow, (x, width // 2, y - height // 2))
+    
+def draw_vignette(surface):
+    shade = pygame.Surface((WIDTH, HEIGHT))
+    shade.fill((150, 150, 150))
+    for i in range(20):
+        light = 150 + i * 5
+        width = 1500 - i * 40
+        height = 1150 - i * 32
+        pygame.draw.ellipse(shade, (light, light, light), (400 - width // 2, 330 - height // 2, width, height))
+    surface.blit(shade, (0, 0), special_flags = pygame.BLEND_RGB_MULT)
+    
+def draw_plant(surface, x, floor_y, size):
+    pygame.draw.polygon(surface, (150, 82, 56), [(x - 9 * size, floor_y - 16 * size), (x + 9 * size, floor_y - 16 * size), (x + 6 * size, floor_y), (x - 6 * size, floor_y)])
+    pygame.draw.rect(surface, (130, 70, 48), (x - 10 * size, floor_y - 18 * size, 20 * size, 4 * size))   # rim of the pot
+    leaves = [(-8, -22, 7), (6, -26, 6), (-2, -32, 7), (10, -18, 5), (-12, -16, 6), (2, -40, 5), (-6, -38, 4)]
+    for i, (dx, dy, r) in enumerate(leaves):
+        green = 100 + (i * 23) % 50     # every leaf a slightly different green
+        pygame.draw.circle(surface, (green - 40, green, green - 36), (x + dx * size, floor_y + dy * size), r * size)
+        
+def make_shop_room():
+    room = pygame.Surface((WIDTH, HEIGHT))
+    things = random.Random(3)           # its own random, so the shop looks the same every time
+
+    # the wall
+    x = 0
+    while x < WIDTH:
+        width = things.randint(38, 62)
+        shade = things.randint(-6, 6)
+        draw_gradient(room, (64 + shade, 45 + shade, 39 + shade), (98 + shade, 68 + shade, 52 + shade), (x, 18, width, 362))
+        pygame.draw.line(room, (54, 38, 32), (x, 18), (x, 374), 2)
+        x += width
+    pygame.draw.rect(room, (88, 58, 42), (0, 380, WIDTH, 90))                      # lower wall panels
+    for x in range(10, WIDTH, 120):
+        pygame.draw.rect(room, (76, 50, 36), (x, 392, 100, 66), 3)
+    pygame.draw.rect(room, (124, 84, 58), (0, 374, WIDTH, 8))
+    pygame.draw.rect(room, (52, 34, 28), (0, 0, WIDTH, 18))                        # ceiling beam
+
+    # the floor
+    y = 470
+    height = 20
+    while y < HEIGHT:
+        base = 118 - (y - 470) // 8
+        x = -things.randint(0, 150)
+        while x < WIDTH:
+            length = things.randint(140, 280)
+            shade = things.randint(-9, 9)
+            color = (base + shade, base * 2 // 3 + shade, base * 9 // 20 + shade)
+            pygame.draw.rect(room, color, (x, y, length, height))
+            for k in range(2):                                                       # wood grain
+                grain_y = y + things.randint(4, height - 3)
+                pygame.draw.line(room, (color[0] - 10, color[1] - 8, color[2] - 6), (x + 12, grain_y), (x + length - 30, grain_y))
+            pygame.draw.line(room, (80, 52, 36), (x, y), (x, y + height), 2)        # gap between two boards
+            x += length
+        pygame.draw.line(room, (80, 52, 36), (0, y), (WIDTH, y), 2)
+        y += height
+        height += 4
+
+    # two old photos in frames
+    for fx, fy, fw, fh in [(48, 40, 38, 50), (196, 52, 52, 38)]:
+        pygame.draw.rect(room, (54, 36, 28), (fx, fy, fw, fh))
+        draw_gradient(room, (196, 170, 130), (150, 120, 88), (fx + 5, fy + 5, fw - 10, fh - 10))   # faded sepia
+        pygame.draw.ellipse(room, (120, 94, 70), (fx + fw // 2 - 7, fy + fh // 2 - 9, 14, 16))     # someone's face
+    pygame.draw.rect(room, (118, 80, 54), (324, 46, 152, 34), border_radius=5)
+    pygame.draw.rect(room, (90, 60, 40), (324, 46, 152, 34), 2, border_radius=5)
+    painted = pygame.font.SysFont("georgia", 16, italic=True).render("The Little Lantern", True, (236, 196, 120))
+    room.blit(painted, (400 - painted.get_width() // 2, 63 - painted.get_height() // 2))
+
+    # pegboard with tools, thread and a note pinned to it
+    pygame.draw.rect(room, (150, 118, 86), (36, 110, 230, 120), border_radius=4)
+    for px in range(48, 260, 18):
+        for py in range(122, 226, 18):
+            pygame.draw.circle(room, (124, 96, 70), (px, py), 2)
+    pygame.draw.line(room, (90, 90, 96), (70, 130), (70, 190), 4)                  # hammer
+    pygame.draw.rect(room, (70, 70, 76), (58, 126, 24, 12))
+    pygame.draw.circle(room, (170, 170, 176), (110, 140), 7, 3)                     # scissors
+    pygame.draw.circle(room, (170, 170, 176), (124, 140), 7, 3)
+    pygame.draw.line(room, (170, 170, 176), (114, 146), (132, 186), 3)
+    pygame.draw.line(room, (170, 170, 176), (120, 146), (102, 186), 3)
+    for i, color in enumerate([(180, 70, 70), (70, 110, 160), (220, 180, 90), (90, 140, 100)]):
+        pygame.draw.rect(room, color, (160 + i * 24, 150 + things.randint(-3, 3), 16, 26), border_radius=3)   # thread
+    pygame.draw.rect(room, (220, 200, 150), (60, 204, 150, 8))                     # ruler
+    pygame.draw.polygon(room, (238, 226, 196), [(222, 186), (252, 182), (255, 214), (225, 218)])   # a little note
+    for k in range(3):
+        pygame.draw.line(room, (150, 130, 110), (228, 192 + k * 7), (248, 190 + k * 7))
+    pygame.draw.circle(room, (180, 60, 60), (238, 187), 3)                         # pin
+
+    # the window
+    draw_gradient(room, (40, 40, 80), (226, 142, 104), (300, 110, 200, 170))
+    pygame.draw.rect(room, (52, 40, 62), (300, 210, 70, 70))
+    pygame.draw.rect(room, (58, 44, 66), (420, 190, 80, 90))
+    pygame.draw.rect(room, (240, 180, 110), (440, 210, 12, 16))
+    pygame.draw.rect(room, (54, 36, 30), (300, 110, 200, 170), 8)
+    pygame.draw.line(room, (54, 36, 30), (400, 110), (400, 280), 5)
+    pygame.draw.line(room, (60, 40, 32), (284, 104), (516, 104), 4)                 # curtain rod
+    for left in (290, 482):
+        pygame.draw.rect(room, (140, 66, 60), (left, 104, 28, 176), border_radius=4)
+        for k in range(3):                                                           # folds in the cloth
+            pygame.draw.line(room, (114, 52, 48), (left + 6 + k * 8, 108), (left + 5 + k * 8, 276), 2)
+    pygame.draw.rect(room, (130, 88, 60), (290, 278, 220, 10))
+    draw_plant(room, 340, 278, 1)
+    draw_glow(room, (226, 142, 104), (400, 250), 120, 0.25)                         # sunset light coming in
+
+    # a tall grandfather clock
+    draw_shadow(room, 565, 472, 90, 14)
+    pygame.draw.rect(room, (92, 58, 40), (532, 120, 66, 350), border_radius=6)
+    pygame.draw.polygon(room, (80, 50, 34), [(528, 124), (565, 100), (602, 124)])   # top of the clock
+    pygame.draw.rect(room, (70, 44, 30), (544, 236, 42, 120), border_radius=4)
+    pygame.draw.circle(room, (232, 216, 188), (565, 172), 24)
+    pygame.draw.circle(room, (70, 50, 40), (565, 172), 24, 3)
+
+    # the Memory Shelf
+    pygame.draw.rect(room, (62, 40, 30), (630, 96, 300, 246))
+    for x in range(660, 930, 34):
+        pygame.draw.line(room, (56, 36, 27), (x, 100), (x, 340))                    # boards at the back
+    pygame.draw.rect(room, (110, 72, 48), (630, 96, 300, 246), 8)
+    for y in (150, 230, 310):
+        pygame.draw.rect(room, (138, 92, 60), (630, y, 300, 8))
+    pygame.draw.line(room, (40, 30, 26), (744, 18), (752, 58))                      # strings for the sign
+    pygame.draw.line(room, (40, 30, 26), (816, 18), (808, 58))
+    pygame.draw.rect(room, (120, 80, 52), (716, 56, 128, 30), border_radius=4)
+    sign = pygame.font.SysFont("georgia", 16).render("Memory Shelf", True, (240, 205, 140))
+    room.blit(sign, (780 - sign.get_width() // 2, 71 - sign.get_height() // 2))
+    for i, color in enumerate([(120, 60, 56), (70, 90, 110), (150, 120, 80)]):     # old books lying on top
+        pygame.draw.rect(room, color, (646 + i * 3, 86 - i * 8, 52 - i * 6, 8), border_radius=2)
+    pygame.draw.rect(room, (190, 200, 200), (888, 70, 20, 26), border_radius=5)     # a glass jar
+    pygame.draw.rect(room, (150, 110, 80), (886, 66, 24, 6))
+    pygame.draw.rect(room, (104, 68, 46), (630, 342, 300, 128))
+    for col in range(5):
+        for row in range(3):
+            pygame.draw.rect(room, (86, 56, 38), (640 + col * 58, 352 + row * 38, 52, 32), 2)
+            pygame.draw.circle(room, (200, 160, 80), (666 + col * 58, 368 + row * 38), 3)
+            if things.random() < 0.6:                                                # paper labels on some drawers
+                pygame.draw.rect(room, (226, 212, 180), (654 + col * 58, 356 + row * 38, 24, 7))
+
+    # old suitcases
+    draw_shadow(room, 820, 556, 150, 16)
+    pygame.draw.rect(room, (96, 70, 56), (752, 516, 132, 40), border_radius=5)
+    pygame.draw.rect(room, (70, 104, 104), (764, 486, 108, 32), border_radius=5)
+    for x in (790, 846):
+        pygame.draw.line(room, (60, 40, 30), (x, 486), (x, 556), 3)                 # leather straps
+    pygame.draw.arc(room, (60, 40, 30), (806, 476, 24, 16), 0, math.pi, 3)         # handle
+
+    # the workbench
+    pygame.draw.line(room, (40, 30, 26), (150, 18), (150, 250), 2)
+    pygame.draw.polygon(room, (70, 50, 40), [(120, 270), (180, 270), (165, 250), (135, 250)])
+    draw_shadow(room, 150, 498, 260, 18)
+    pygame.draw.rect(room, (110, 72, 48), (30, 380, 240, 16))
+    pygame.draw.line(room, (90, 58, 40), (30, 395), (270, 395), 2)
+    pygame.draw.rect(room, (90, 60, 40), (45, 396, 12, 100))
+    pygame.draw.rect(room, (90, 60, 40), (243, 396, 12, 100))
+    pygame.draw.rect(room, (96, 64, 44), (57, 466, 186, 7))                         # low shelf
+    pygame.draw.rect(room, (140, 104, 70), (84, 440, 60, 26))                       # a box of spare parts
+    pygame.draw.polygon(room, (236, 226, 200), [(44, 378), (74, 374), (74, 380), (44, 381)])   # open notebook
+    pygame.draw.polygon(room, (226, 214, 188), [(74, 374), (104, 376), (104, 381), (74, 380)])
+    pygame.draw.rect(room, (190, 200, 200), (128, 354, 24, 26), 2, border_radius=4)            # jar of buttons
+    for i in range(7):
+        color = [(200, 80, 70), (240, 220, 180), (90, 120, 170), (220, 180, 90)][i % 4]
+        pygame.draw.circle(room, color, (133 + things.randint(0, 14), 362 + things.randint(0, 14)), 3)
+    pygame.draw.ellipse(room, (226, 220, 206), (196, 375, 40, 8))                   # saucer
+    pygame.draw.rect(room, (236, 230, 216), (204, 358, 24, 19), border_radius=5)    # cup
+    pygame.draw.circle(room, (236, 230, 216), (230, 366), 6, 2)                     # cup handle
+    pygame.draw.polygon(room, (176, 92, 80), [(160, 380), (190, 380), (194, 412), (182, 404), (168, 414)])  # cloth
+    pygame.draw.ellipse(room, (120, 80, 54), (276, 440, 50, 14))                    # stool
+    pygame.draw.line(room, (90, 60, 40), (284, 452), (280, 500), 4)
+    pygame.draw.line(room, (90, 60, 40), (318, 452), (322, 500), 4)
+
+    # things on the floor
+    draw_shadow(room, 920, 712, 120, 18)
+    draw_plant(room, 920, 712, 3)
+    draw_shadow(room, 50, 706, 90, 14)
+    for i, color in enumerate([(190, 90, 80), (110, 140, 170), (220, 190, 120)]):
+        pygame.draw.rect(room, color, (20 + i * 20, 616 + things.randint(0, 10), 16, 44), border_radius=6)
+    pygame.draw.rect(room, (160, 120, 70), (14, 650, 70, 56), border_radius=8)
+    for y in range(660, 700, 9):                                                    # woven basket lines
+        pygame.draw.line(room, (136, 100, 58), (18, y), (80, y), 2)
+    pygame.draw.ellipse(room, (120, 58, 52), (380, 610, 300, 70))
+    pygame.draw.ellipse(room, (150, 80, 66), (400, 620, 260, 50), 3)
+    pygame.draw.ellipse(room, (176, 120, 80), (500, 636, 60, 18), 2)
+
+    # warm light
+    draw_glow(room, WARM, (150, 330), 170, 0.5)
+    draw_glow(room, WARM, (480, 0), 380, 0.22)
+    x = 14
+    while x < WIDTH:
+        sag = math.sin(math.pi * (x % 480) / 480)                                     # the string hangs down in the middle
+        y = 30 + int(22 * sag)
+        pygame.draw.circle(room, (255, 226, 150), (x, y), 3)
+        draw_glow(room, WARM, (x, y), 14 + things.randint(0, 6), 0.55)
+        x += things.randint(38, 58)
+
+    draw_vignette(room)
+    return room
+
+def draw_moving_things(screen):                                            # the small things that move
+    seconds = pygame.time.get_ticks() / 1000
+
+    # the clock shows the real time on your computer
+    now = time.localtime()
+    hour_angle = (now.tm_hour % 12 + now.tm_min / 60) * math.pi / 6
+    minute_angle = now.tm_min * math.pi / 30
+    pygame.draw.line(screen, (70, 50, 40), (565, 172), (565 + math.sin(hour_angle) * 12, 172 - math.cos(hour_angle) * 12), 3)
+    pygame.draw.line(screen, (70, 50, 40), (565, 172), (565 + math.sin(minute_angle) * 18, 172 - math.cos(minute_angle) * 18), 2)
+    swing = math.sin(seconds * math.pi) * 0.18                                       # one swing every second
+    bob = (565 + math.sin(swing) * 84, 240 + math.cos(swing) * 84)
+    pygame.draw.line(screen, (200, 160, 80), (565, 240), bob, 2)
+    pygame.draw.circle(screen, (200, 160, 80), bob, 8)
+
+    # the shop cat
+    breath = math.sin(seconds * 1.6) * 1.5
+    pygame.draw.ellipse(screen, (196, 128, 72), (280, 418 - breath, 46, 26 + breath))
+    pygame.draw.arc(screen, (196, 128, 72), (270, 424, 40, 22), math.pi * 0.9, math.pi * 1.9, 5)   # tail
+    pygame.draw.circle(screen, (206, 138, 80), (318, 432), 11)                      # head
+    pygame.draw.polygon(screen, (196, 128, 72), [(310, 425), (313, 414), (318, 423)])                # ears
+    pygame.draw.polygon(screen, (196, 128, 72), [(320, 423), (326, 413), (328, 426)])
+    for k in range(3):
+        pygame.draw.line(screen, (160, 96, 54), (290 + k * 9, 422 - breath), (293 + k * 9, 432))    # stripes
+    pygame.draw.line(screen, (90, 60, 40), (313, 433), (317, 434))                  # closed eyes
+    pygame.draw.line(screen, (90, 60, 40), (321, 434), (325, 433))
+
+    # steam from the tea, and dust floating in the lamp light
+    for k in range(2):
+        rise = (seconds * 12 + k * 14) % 28
+        pygame.draw.circle(screen, (150, 128, 112), (212 + k * 8 + math.sin(seconds * 2 + k) * 2, 354 - rise), 2)
+    for k in range(12):
+        dust_x = 150 + math.sin(seconds * 0.3 + k * 2.1) * 60
+        dust_y = 360 - (seconds * 6 + k * 17) % 100
+        pygame.draw.circle(screen, (190, 150, 110), (dust_x, dust_y), 1)
+
+
+def make_workbench():                                                           # the work bench
+    bench = pygame.Surface((WIDTH, HEIGHT))
+    draw_gradient(bench, (34, 26, 28), (66, 46, 40), (0, 0, WIDTH, 290))
+    draw_gradient(bench, (130, 86, 54), (88, 58, 38), (0, 290, WIDTH, HEIGHT - 290))
+    for y in range(350, HEIGHT, 75):                                                 # planks
+        pygame.draw.line(bench, (104, 68, 44), (0, y), (WIDTH, y), 2)
+    pygame.draw.rect(bench, (150, 104, 68), (0, 290, WIDTH, 6))
+    draw_glow(bench, WARM, (480, 420), 430, 0.4)
+    return bench
+
+class Button:                                               # a box that you can click, whose value depends on what the same gets back when it is clicked
+    def __init__(self, text, value, x, y, width = 860, height = 46):
+        self.text = text
+        self.value = value
+        self.rect = pygame.Rect(x, y, width, height)
+        
+    def draw(self, screen, font):
+        if self.rect.collidepoint(pygame.mouse.get_pos()):
+            color = BUTTON_HOVER
+        else:
+            color = BUTTON
+        pygame.draw.rect(screen, color, self.rect, border_radius = 8)
+        pygame.draw.rect(screen, (190, 160, 120), self.rect, 1, border_radius = 8)
+        label = font.render(self.text, True, INK)
+        max_width = self.rect.width - 32
+        if label.get_width() > max_width:
+            label = pygame.transform.smoothscale(label, (max_width, label.get_height() // 2))
+        screen.blit(label, (self.rect.x + 16, self.rect.centery - label.get_height() // 2))
+        
+    def is_clicked(self, position):
+        return self.rect.collidepoint(position)
+    
+SKIN_COLORS = {"fair": (240, 208, 186), "light": (236, 198, 166), "medium": (214, 168, 128), "brown": (170, 116, 82)}
+SHIRTS = [(86, 112, 146), (150, 76, 72), (88, 124, 100), (188, 150, 96), (120, 96, 140), (196, 186, 170)]
+TROUSERS = [(54, 52, 62), (70, 62, 54), (44, 54, 72)]
+HAIR_COLORS = [(36, 28, 26), (62, 42, 32), (24, 22, 26)]
+OUTFITS = ["sweater", "shirt", "cardigan"]
