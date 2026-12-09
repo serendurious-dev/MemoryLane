@@ -88,7 +88,7 @@ class WoodItem(Item):
             
 class CeramicItem(Item):
     def care_tip(self):
-        return "Clay chips easily. If it holds food, only use food_ safe materials."
+        return "Clay chips easily. If it holds food, only use food-safe materials."
     def draw(self, surface, x, y, size):        # round clay jar with a lid
         pygame.draw.ellipse(surface, (140, 78, 52), (x - size // 2, y - size // 3, size, size * 3 // 4))
         pygame.draw.rect(surface, (110, 60, 40), (x - size // 4, y - size // 2, size // 2, size // 6), border_radius = 3)
@@ -104,7 +104,7 @@ class MetalItem(Item):
         pygame.draw.circle(surface, (185, 185, 190), (x, y), size * 2 // 5)
         pygame.draw.circle(surface, (90, 70, 60), (x, y), size // 7)
         
-# Coonects the class writen in game_data.json to the real claa
+# Connects the class writen in game_data.json to the real class
 
 ITEM_CLASSES = {
     "MechanicalItem": MechanicalItem,
@@ -117,7 +117,7 @@ ITEM_CLASSES = {
 
 def load_items():                               # to read the items and return a dictionary
     items = {}
-    for entry in read_data("Items"):
+    for entry in read_data("items"):
         item_class = ITEM_CLASSES[entry["class"]]
         item = item_class(entry["id"], entry["name"], entry["description"])
         items[item.item_id] = item
@@ -127,9 +127,9 @@ def load_items():                               # to read the items and return a
 
 class Tool:                                     # One tool on the workbench
     def __init__(self, tool_id, name, stock):
-        self,tool_id = tool_id
+        self.tool_id = tool_id
         self.name = name
-        self.stock = stock                      # the underscore- you shouldn't touch it directly, use the methods below
+        self._stock = stock                      # the underscore- you shouldn't touch it directly, use the methods below
         
     @property
     def stock(self):
@@ -169,7 +169,7 @@ class FinishingTool(Tool):
     def action(self):
         return f"You finish it carefully with the {self.name.lower()}."
     
-# Coonecrs the group in game_data.json to the class
+# Connects the group in game_data.json to the class
 
 TOOL_CLASSES = {
     "Gluing": GluingTool,
@@ -234,7 +234,6 @@ class Story:                                # One visit~ a customer walks in wit
         person = data["customer"]
         self.customer = Customer(person["name"], person["age"], person["about"], person["look"])
         self.wish = data["wish"]
-        self.lines = data["wish"]
         self.lines= data["story"]
         self.linked = data.get("linked")    # the story that's linked with each other i.e Kluen and Dao
         self.damages = data["damages"]
@@ -244,7 +243,7 @@ class Story:                                # One visit~ a customer walks in wit
     def lines_to_show(self, mended_ids):    # The story lines
         lines = list(self.lines)
         if self.linked and self.linked["if_mended"] in mended_ids:
-            lines.append(self.linked["ectra_line"])
+            lines.append(self.linked["extra_line"])
         return lines
     
     def shuffled_choices(self, part_number):      # 3 choices for one damaged part, in random order
@@ -260,7 +259,7 @@ def load_stories():                        # Read the story and return the dicti
     return stories
 
 def story_queue(stories, seen_ids):         # a generator that gives one story at a time- only stories the player hasn't played yet
-    unseen = [story for story in stories.value() if story.story_id not in seen_ids]
+    unseen = [story for story in stories.values() if story.story_id not in seen_ids]
     random.shuffle(unseen)
     for story in unseen:
         yield story
@@ -285,7 +284,7 @@ def add_to_ledger(customer_name, object_id, score, reaction_name, best_choices):
         writer = csv.writer(file)
         if is_new_file:
             writer.writerow(["customer", "object", "score", "reaction", "best_choices"])
-        writer.writerow([customer_name, object_id, score, reaction_name. best_choices])
+        writer.writerow([customer_name, object_id, score, reaction_name, best_choices])
         
 def log_repair(repair_function):             # a decorator- prints ledger line and write it to repairs.csv after every repair
     def wrapper(shop, story, picked_choices, finishing_choice):
@@ -315,7 +314,7 @@ class Shop:                                 # The little lantern that holds the 
         return next(self.queue, None)
     
     def returning_customer(self):
-        """sometimes a customer who wasn't completely satiesfied with your work, comes back, to let you try again"""
+        """sometimes a customer who wasn't completely satisfied with your work, comes back, to let you try again"""
         not_happy = [story_id for story_id in self.shelf if self.shelf[story_id]["best"] < 80]
         all_seen = len(self.seen_ids) == len(self.stories)
         if not_happy and (all_seen or random.random() < 0.25):
@@ -363,7 +362,7 @@ class Shop:                                 # The little lantern that holds the 
     def shelf_sorted(self):                    # shelf entries with the best repairs first
         return sorted(self.shelf.items(), key=lambda entry: entry[1] ["best"], reverse=True)
     
-    def perfect_repairs(self):                  # only the stories where the customers hwre overjoyed
+    def perfect_repairs(self):                  # only the stories where the customers are overjoyed
         return list(filter(lambda story_id: "overjoyed" in self.shelf[story_id]["endings"], self.shelf))
     
     # Saving and loading
@@ -406,7 +405,7 @@ class Shop:                                 # The little lantern that holds the 
     
 # The pygame screens
 
-WIDTH = 1280
+WIDTH = 960
 HEIGHT = 720
 
 CREAM= (250, 243, 230)
@@ -441,12 +440,12 @@ def draw_gradient(surface, top_color, bottom_color, rect):
     for i in range(height):
         t = i/height
         color = [int(top_color[c] + (bottom_color[c] - top_color[c]) * t) for c in range(3)]
-        pygame.draw.linr(surface, color, (x, y + i), (x + width - 1, y + 1))
+        pygame.draw.line(surface, color, (x, y + i), (x + width - i, y + 1))
         
 def draw_glow(surface, color, center, radius, strength = 0.5):             # soft light that gets brighter towards the mioddle, added on top
     glow = pygame.Surface((radius * 2, radius * 2))
     for r in range(radius, 0, -3):
-        k = strength *  ( 1 - r / radius) ** 3
+        k = strength *  ( 1 - r / radius) ** 2
         pygame.draw.circle(glow, (int(color[0] * k), int(color[1] * k), int(color[2] * k)), (radius, radius), r)
     surface.blit(glow, (center[0] - radius, center[1] - radius), special_flags = pygame.BLEND_RGB_ADD) 
     
@@ -528,7 +527,7 @@ def draw_shadow(surface, x, y, width, height):
     shadow = pygame.Surface((width, height), pygame.SRCALPHA)
     for i in range(4):
         pygame.draw.ellipse(shadow, (20, 12, 10, 26), (i * width // 10, i * height // 10, width - i * width // 5, height - i * height // 5))
-    surface.blit(shadow, (x, width // 2, y - height // 2))
+    surface.blit(shadow, (x - width // 2, y - height // 2))
     
 def draw_vignette(surface):
     shade = pygame.Surface((WIDTH, HEIGHT))
@@ -537,7 +536,7 @@ def draw_vignette(surface):
         light = 150 + i * 5
         width = 1500 - i * 40
         height = 1150 - i * 32
-        pygame.draw.ellipse(shade, (light, light, light), (400 - width // 2, 330 - height // 2, width, height))
+        pygame.draw.ellipse(shade, (light, light, light), (480 - width // 2, 330 - height // 2, width, height))
     surface.blit(shade, (0, 0), special_flags = pygame.BLEND_RGB_MULT)
     
 def draw_plant(surface, x, floor_y, size):
@@ -784,7 +783,7 @@ class Button:                                               # a box that you can
         label = font.render(self.text, True, INK)
         max_width = self.rect.width - 32
         if label.get_width() > max_width:
-            label = pygame.transform.smoothscale(label, (max_width, label.get_height() // 2))
+            label = pygame.transform.smoothscale(label, (max_width, label.get_height()))
         screen.blit(label, (self.rect.x + 16, self.rect.centery - label.get_height() // 2))
         
     def is_clicked(self, position):
@@ -797,7 +796,7 @@ HAIR_COLORS = [(36, 28, 26), (62, 42, 32), (24, 22, 26)]
 OUTFITS = ["sweater", "shirt", "cardigan"]
 
 def shade(color, amount):
-    return tuple(min(255, int(c * amount)) for c in tuple)
+    return tuple(min(255, int(c * amount)) for c in color)
 
 def mix(color_a, color_b, part_b):          # blending colors- part b = 0.25, meaning 75% of a and 25% of b
     return tuple(int(a + (b - a) * part_b) for a , b in zip(color_a, color_b))
@@ -821,12 +820,12 @@ class Character:                            # customers
         self.moving = False
         self.blink_time = random.randint(0, 4000)               # so that people do not blink at the same time
         self.shoulder_y = floor_y - 188
-    def walf_to(self, x):
+    def walk_to(self, x):
         self.target_x = x
     def is_walking(self):
         return abs(self.target_x - self.x) > 2
     def update(self):                               # take one step towards target x
-        self.moving = self.is_walkin()
+        self.moving = self.is_walking()
         if self.moving:
             if self.target_x > self.x:
                 self.facing = 1
@@ -844,11 +843,11 @@ class Character:                            # customers
         if self.moving:
             swing = int(math.sin(self.steps * 0.2) * 11)
         else:
-            breath = round(math.sin(ticks + self.blink_time) / 700)             # standing still yet breathing
+            breath = round(math.sin((ticks + self.blink_time) / 700))             # standing still yet breathing
         hip = y - 104 - self.tall // 2
         shoulder = y - 188 - self.tall - breath
         waist = shoulder + 56
-        head_y = y - 218- self.tall - breathw = self.broad
+        head_y = y - 218- self.tall - breath
         w = self.broad
         self.shoulder_y = shoulder                                              # the owner's apron uses this
         draw_shadow(surface, x, y -3, 76, 14)
@@ -962,7 +961,7 @@ class Character:                            # customers
                 
 class Owner(Character):                         # You, the owner of the shop, same as customer, just with apron
     def move(self, direction):
-        """Walk with the arroy keys where direction is.... lwdt = -1, 0 = stand still and 1 = right"""
+        """Walk with the array keys where direction is.... left = -1, 0 = stand still and 1 = right"""
         self.moving = direction != 0
         if self.moving:
             self.facing = direction
@@ -980,3 +979,83 @@ class Owner(Character):                         # You, the owner of the shop, sa
         pygame.draw.line(surface, apron, (x - 15, top), (x - 9, top - 12), 3)                                     # straps
         pygame.draw.line(surface, apron, (x + 15, top), (x + 9, top - 12), 3)
         pygame.draw.line(surface, shade(apron, 0.8), (x - 22, top + 46), (x + 22, top + 46), 2)                    # tie at the waist
+        
+def make_customer(story):
+    number = sum(map(ord, story.story_id))
+    look = story.customer.look
+    hair_color = HAIR_COLORS[number % len(HAIR_COLORS)]
+    person = Character(WIDTH + 40, 704, SKIN_COLORS[look["skin"]], hair_color, look["hair"], SHIRTS[number % len(SHIRTS)], TROUSERS[number % len(TROUSERS)])
+    person.outfit = OUTFITS[number % len(OUTFITS)]
+    person.tall = number % 13 - 6
+    person.broad = 22 + number % 5
+    if story.customer.age >= 60:
+        person.hair_color = (200, 200, 204)
+        person.glasses = True
+    return person
+    
+def draw_bubble(screen, shown_text, full_text, font, x, bottom):
+    lines = wrap_text(full_text, font, 420)
+    height = len(lines) * font.get_linesize() + 26
+    left = min(max(x - 230, 20), WIDTH - 480)
+    pygame.draw.polygon(screen, CREAM, [(x - 12, bottom - 2), (x + 12, bottom - 2), (x, bottom + 16)])
+    pygame.draw.rect(screen, CREAM, (left, bottom - height, 460, height), border_radius=16)
+    draw_wrapped(screen, shown_text, font, INK, left + 20, bottom - height + 13, 420)
+        
+def draw_banner(screen, title, text, big_font, small_font):
+    lines = wrap_text(text, small_font, 860)
+    height = 52 + len(lines) * small_font.get_linesize()
+    draw_card(screen, (30, 14, 900, height))
+    screen.blit(big_font.render(title, True, INK), (50, 22))
+    draw_wrapped(screen, text, small_font, SOFT_INK, 50, 58, 860)
+    
+# where the 3 damaged parts hide on the object at the workbennch, measured from it's centre
+DAMAGE_SPOTS = [(-60, -25), (55, 10), (-5, 38)]
+BENCH_CENTRE = (WIDTH // 2, 340)
+    
+class Game:
+    def __init__(self):
+        pygame.init()
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        pygame.display.set_caption("Memory Lane")
+        self.clock = pygame.time.Clock()
+        self.title_font = pygame.font.SysFont("georgia", 44)
+        self.big_font = pygame.font.SysFont("georgia", 28)
+        self.font = pygame.font.SysFont("georgia", 19)
+        self.small_font = pygame.font.SysFont("georgia", 16)
+        self.chime = make_chime()
+        self.music = start_music()
+        self.music_on  = True
+        self.street = make_street(self.font)
+        self.room = make_shop_room()
+        self.workbench = make_workbench()
+        self.shop = Shop()
+        self.message = ""
+        try:
+            if self.shop.load_game():
+                self.message = "Welcome back to the shop"
+        except SaveFileError as error:
+            self.shop = Shop()
+            self.message = str(error)
+            
+        self.owner = Owner(480, 540, SKIN_COLORS["light"], (40, 30, 26), "bun", (92, 70, 62), (54, 48, 50))
+        self.owner.outfit = "shirt"
+        self.customer = None
+        self.story = None
+        self.phase = "empty"
+        self.wait = 90
+        self.lines = []
+        self.line_number = 0
+        self.typing = None
+        self.full_text = ""
+        self.shown_text = ""
+        self.part_number = 0
+        self.picked = []
+        self.found = []
+        self.working = 0
+        self.result = None
+        self.ledger_image = None
+        self.buttons = []
+        self.running = True
+        self.go_to("title")
+        
+    # screens and visits
