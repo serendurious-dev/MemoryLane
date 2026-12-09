@@ -440,7 +440,7 @@ def draw_gradient(surface, top_color, bottom_color, rect):
     for i in range(height):
         t = i/height
         color = [int(top_color[c] + (bottom_color[c] - top_color[c]) * t) for c in range(3)]
-        pygame.draw.line(surface, color, (x, y + i), (x + width - i, y + 1))
+        pygame.draw.line(surface, color, (x, y + i), (x + width - 1, y + i))
         
 def draw_glow(surface, color, center, radius, strength = 0.5):             # soft light that gets brighter towards the mioddle, added on top
     glow = pygame.Surface((radius * 2, radius * 2))
@@ -961,7 +961,7 @@ class Character:                            # customers
                 
 class Owner(Character):                         # You, the owner of the shop, same as customer, just with apron
     def move(self, direction):
-        """Walk with the array keys where direction is.... left = -1, 0 = stand still and 1 = right"""
+        """Walk with the arrow keys where direction is.... left = -1, 0 = stand still and 1 = right"""
         self.moving = direction != 0
         if self.moving:
             self.facing = direction
@@ -1059,3 +1059,505 @@ class Game:
         self.go_to("title")
         
     # screens and visits
+    
+    def go_to(self, screen_name):
+        self.screen_name = screen_name
+        self.buttons = []
+        
+        if screen_name == "title":
+            self.buttons.append(Button("Open the shop", "open", 260, 610, 200))
+            self.buttons.append(Button("Close for today", "quit", 500, 610, 200))
+        elif screen_name == "bench":
+            if len(self.found) < len(self.story.damages):
+                return              # still looking for the damage, no buttons yet
+            if self.part_number < len(self.story.damages):
+                choices = self.story.shuffled_choices(self.part_number)
+            else:
+                choices = list(self.story.finishing_touch["choices"])
+                random.shuffle(choices)
+            for i, choice in enumerate(choices):
+                self.buttons.append(Button(f"{i + 1}.  {choice['text']}", choice, 50, 480 + i * 60))
+        elif screen_name == "ledger":
+            self.buttons.append(Button("Back to the shop", "back", 50, 658))
+        elif screen_name == "shelf":
+            entries = self.shop.shelf_sorted()
+            for i, (story_id, record) in enumerate(entries):
+                title = self.shop.stories[story_id].title
+                text = f"{title} ({record['best']}, {len(record['endings'])}/5)"
+                x = 55 + (i % 2)* 430
+                y = 112 + (i//2)* 42
+                self.buttons.append(Button(text, story_id, x, y, 420, 36))
+            self.buttons.append(Button("Back to the shop", "back", 50, 658))
+            
+    def next_visit(self):
+        """ Someone walks in- sometimes an unhappy customer comes back, normally a new one."""
+        story = self.shop.returning_customer()
+        if story is not None:
+            self.start_visit(story, ["Hello again. I keep thinking about... could you please try once more?"])
+            return
+        story = self.shop.next_customer()
+        if story is None:
+            self.phase = "closed"
+        else:
+            self.start_visit(story, story.lines_to_show(self.shop.seen_ids))
+        
+    def start_visit(self, story, lines):
+        self.story = story
+        self.lines = lines
+        self.line_number = 0
+        self.part_number = 0
+        self.picked = []
+        self.found = []
+        self.customer = make_customer(story)
+        self.customer.walk_to(560)                          # in front of the counter
+        self.phase = "arriving"
+        
+    def say(self, text):
+        self.full_text = text
+        self.shown_text = ""    
+        self.typing = typewriter(text)
+        
+    # what the player does
+    
+    def advance(self):
+        """ a click in the shop- go to the next one"""
+        if self.phase!= "talking" and self.phase != "reacting":
+            return
+        if self.shown_text != self.full_text:
+            self.shown_text = self.full_text
+            self.typing = None
+        elif self.phase == "talking":
+            self.line_number += 1
+            if self.line_number < len(self.lines):
+                self.say(self.lines[self.line_number])
+            else:
+                self.phase = "waiting"          # they leave the object on the counter and wait
+                self.customer.walk_to(820)
+                self.message = "Walk to your workbench with the left arrow key and press E"
+        else:
+            self.phase = "leaving"
+            self.customer.walk_to(WIDTH + 60)
+            
+    def interact(self):                 # E key- use this whatever the owner is standing next to....
+        self.message = ""
+        x = self.owner.x
+        if x < 270:
+            if self.phase == "waiting":
+                self.go_to("bench")
+            else:
+                self.message = "Nothing to mend right now. Wait for a customer"
+        elif 370 < x < 470:
+            self.open_ledger()
+        elif x > 640:
+            self.go_to("shelf")
+                
+        
+    def open_ledger(self):
+        try:
+            if make_ledger_chart():
+                self.ledger_image = pygame.image.load(LEDGER_CHART)
+                self.go_to("ledger")
+            else:
+                self.message = "The ledger is empty. Mend something first."
+        except SaveFileError as error:
+            self.message = str(error)
+            
+    def handle_click(self, value):
+        self.message = ""
+        if self.screen_name == "title":
+            if value == "open":
+                self.go_to("shop")
+            elif value == "quit":
+                self.running = False
+        elif self.screen_name == "bench":
+            if value == "start":
+                self.go_to("bench")                             # every part is found... showing the choices
+            else:
+                self.pick_choice(value)
+        elif self.screen_name == "ledger":
+            self.go_to("shop")
+        elif self.screen_name == "shelf":
+            if value == "back" :
+                self.go_to("shop")
+            elif self.phase == "empty" or self.phase == "closed":           # mend again
+                story = self.shop.stories[value]
+                self.start_visit(story, story.lines_to_show(self.shop.seen_ids))
+                self.go_to("shop")
+            else:
+                self.go_to("shop")
+                self.message = "Finish with this customer first."
+                
+    def handle_key(self, event):
+        if event.key == pygame.K_m and self.music:
+            self.music_on = not self.music_on
+            pygame.mixer.music.set_volume(0.35 if self.music_on else 0)
+        elif event.unicode.isdigit():
+            number = int(event.unicode)         # press 1, 2, 3 instead of clicking
+            if 1 <= number <= len(self.buttons):
+                self.handle_click(self.buttons[number - 1].value)
+        elif self.screen_name == "shop":
+            if event.key == pygame.K_SPACE or event.key == pygame.K_RETURN:
+                self.advance()
+            elif event.key == pygame.K_e:
+                self.interact()
+            elif event.key == pygame.K_ESCAPE:
+                self.shop.save_game()
+                self.go_to("title")
+        elif event.key == pygame.K_ESCAPE and (self.screen_name == "shelf" or self.screen_name == "ledger"):
+            self.go_to("shop")
+            
+    def spot_position(self, part_number):
+        dx, dy = DAMAGE_SPOTS[part_number]
+        return (BENCH_CENTRE[0] + dx, BENCH_CENTRE[1] + dy)
+    def inspect(self, position):
+        """A click on the object at work bench to check if it landed on damaged part or not"""
+        for part_number in range(len(self.story.damages)):
+            spot = self.spot_position(part_number)
+            near = math.dist(position, spot) < 30
+            if near and part_number not in self.found:
+                self.found.append(part_number)
+                self.message = f"Found it: {self.story.damages[part_number]['part'].lower()}"
+                if len(self.found) == len(self.story.damages):
+                    self.buttons = [Button("1. Start Mending", "start", 50, 480)]
+                return
+        self.message = "Nothing broken there, look for the little glints."
+        
+    def pick_choice(self, choice):
+        if self.part_number == len(self.story.damages):         # the finishing touch
+            self.result = self.shop.repair(self.story, self.picked, choice)
+            self.shop.save_game()
+            self.go_to("shop")
+            self.phase = "returning"
+            self.customer.walk_to(560)
+            return
+        if choice["tools"]:
+            self.message = self.shop.inventory.get(choice["tools"][0]).action()
+            
+        # if a tool has run out, first, order more. Keep on checking, as some choices might need two tools
+        while True:
+            try:
+                self.shop.inventory.check(self.picked + [choice])
+                break
+            except NotEnoughMaterials as error:
+                if self.shop.order_more(error.tool.tool_id):
+                    self.message = f"{error} You bought more for {ORDER_COST} coins."
+                else:
+                    self.message = f"{error} You do not have enough coins, so the shop next door lent you some."
+        self.picked.append(choice)
+        self.working = 50           # play the mending animation first
+        self.buttons = []
+        
+    # frames
+    def update(self):
+        if self.screen_name == "bench" and self.working > 0:
+            self.working -= 1
+            if self.working == 0:
+                self.part_number += 1
+                self.go_to("bench")
+        if self.screen_name != "shop":
+            return
+
+        keys = pygame.key.get_pressed()
+        direction = 0
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            direction = -1
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            direction = 1
+        if direction != 0:
+            self.message = ""
+        self.owner.move(direction)
+        if self.customer is not None:
+            self.customer.update()
+        if self.typing is not None:
+            self.shown_text = next(self.typing, self.shown_text)    # keeps the full line when typing ends
+        if self.phase == "empty":
+            self.wait -= 1
+            if self.wait <= 0:
+                self.next_visit()
+        elif self.phase == "arriving" and not self.customer.is_walking():
+            self.phase = "talking"
+            self.say(self.lines[0])
+        elif self.phase == "returning" and not self.customer.is_walking():
+            self.phase = "reacting"
+            self.say(self.result[2])
+            if self.chime is not None:
+                self.chime.play()
+        elif self.phase == "leaving" and not self.customer.is_walking():
+            self.customer = None
+            self.phase = "empty"
+            self.wait = 120
+
+    def hint(self):         # small line at the bottom that says what you can do where you are standing
+        x = self.owner.x
+        if self.phase == "talking" or self.phase == "reacting":
+            return "Press Space (or click) to listen."
+        if x < 270:
+            if self.phase == "waiting":
+                return f"Press E to start mending the {self.shop.items[self.story.object_id].name.lower()}."
+            return "Your workbench."
+        if 370 < x < 470:
+            return "Press E to read the Shop Ledger."
+        if x > 640:
+            return "Press E to look at the Memory Shelf."
+        if self.phase == "closed":
+            return "Every customer is happy. You can still mend again from the Memory Shelf."
+        return "Arrow keys to walk. E to use things. Space to listen. M for music. Esc to step outside."
+    
+    # drawing
+
+    def draw_lantern(self, x, y, lit=True):         # the lantern- every memory kept makes its glow bigger and warmer
+        kept = min(self.shop.lantern, 24)
+        glass = (110, 96, 80)           # an unlit lantern is just dark glass
+        if lit:
+            draw_glow(self.screen, WARM, (x, y), 50 + kept * 5, 0.5 + kept * 0.02)
+            glass = (255, 226, 160)
+        pygame.draw.line(self.screen, (40, 28, 24), (x, y - 30), (x, y - 20), 3)
+        pygame.draw.rect(self.screen, (40, 28, 24), (x - 14, y - 22, 28, 6))
+        pygame.draw.rect(self.screen, glass, (x - 10, y - 16, 20, 30))
+        pygame.draw.rect(self.screen, (40, 28, 24), (x - 10, y - 16, 20, 30), 2)
+        pygame.draw.rect(self.screen, (40, 28, 24), (x - 14, y + 14, 28, 5))
+
+    def draw_shop(self):
+        self.screen.blit(self.room, (0, 0))
+        if len(self.shop.seen_ids) == len(self.shop.stories):
+            draw_glow(self.screen, WARM, (480, 330), 500, 0.12)        # if every story is heard, the whole shop glows
+        draw_moving_things(self.screen)
+        # the lantern in the window lights up just before someone walks in, and stays lit while they are here
+        pygame.draw.line(self.screen, (40, 28, 24), (450, 110), (450, 130), 2)
+        self.draw_lantern(450, 160, self.phase != "empty" or self.wait < 60)
+
+        # every object you have mended sits on the Memory Shelf
+        mended = sorted(self.shop.shelf)
+        for i, story_id in enumerate(mended):
+            item = self.shop.items[self.shop.stories[story_id].object_id]
+            item.draw(self.screen, 660 + (i % 8) * 34, 136 + (i // 8) * 80, 28)
+
+        self.owner.draw(self.screen)
+
+        # the counter is drawn after the owner and it hides your legs when you stand behind it
+        draw_shadow(self.screen, 505, 560, 320, 26)
+        pygame.draw.rect(self.screen, (118, 78, 50), (370, 440, 270, 120))
+        for y in (470, 503, 529):
+            pygame.draw.line(self.screen, (108, 70, 45), (372, y), (637, y + 2), 1)    # wood grain
+        pygame.draw.rect(self.screen, (150, 102, 66), (360, 428, 290, 14))
+        for x in (382, 472, 562):
+            pygame.draw.rect(self.screen, (100, 66, 42), (x, 456, 76, 88), 3)       # panels on the front
+        pygame.draw.rect(self.screen, (130, 50, 50), (385, 414, 44, 14))      # the ledger book
+        pygame.draw.circle(self.screen, (214, 172, 82), (624, 428), 10, draw_top_left=True, draw_top_right=True)  # shop bell
+        if self.phase in ("waiting", "returning", "reacting"):
+            self.shop.items[self.story.object_id].draw(self.screen, 560, 404, 56)
+
+        if self.customer is not None:
+            self.customer.draw(self.screen)
+
+        if self.phase == "talking":
+            about = f"{self.story.customer}  |  {self.story.customer.about}"
+            draw_banner(self.screen, self.story.title, about, self.big_font, self.small_font)
+            draw_bubble(self.screen, self.shown_text, self.full_text, self.font, int(self.customer.x), 420)
+        elif self.phase == "reacting":
+            score, reaction, ending = self.result
+            item = self.shop.items[self.story.object_id]
+            heading = f"{reaction['name']}  |  {score} / 100"
+            note = f"{self.story.customer.name} paid you {payment_for(score)} coins.   Care tip: {item.care_tip()}"
+            draw_banner(self.screen, heading, note, self.big_font, self.small_font)
+            draw_bubble(self.screen, self.shown_text, self.full_text, self.font, int(self.customer.x), 420)
+
+    def draw_bench(self):
+        self.screen.blit(self.workbench, (0, 0))
+        self.shop.items[self.story.object_id].draw(self.screen, WIDTH // 2, 340, 190)
+
+        if self.working > 0:                # little gold sparkles going round while you work
+            for i in range(6):
+                angle = self.working * 0.15 + i * math.pi / 3
+                spark = (WIDTH // 2 + math.cos(angle) * 140, 340 + math.sin(angle) * 70)
+                pygame.draw.circle(self.screen, (255, 222, 140), spark, 4)
+
+        ticks = pygame.time.get_ticks()
+        item = self.shop.items[self.story.object_id]
+        for part_number in range(len(self.story.damages)):
+            spot = self.spot_position(part_number)
+            if part_number in self.found:
+                gold = (255, 222, 140) if part_number == self.part_number else (200, 160, 80)
+                pygame.draw.circle(self.screen, gold, spot, 16, 3)
+                label = self.small_font.render(self.story.damages[part_number]["part"], True, INK)
+                pygame.draw.rect(self.screen, CREAM, (spot[0] + 20, spot[1] - 12, label.get_width() + 14, 24), border_radius=6)
+                self.screen.blit(label, (spot[0] + 27, spot[1] - 10))
+            else:                                   # a little glint that twinkles where the damage hides
+                size = 3 + math.sin(ticks / 200 + part_number * 2) * 2
+                draw_glow(self.screen, WARM, spot, 16, 0.5)
+                pygame.draw.circle(self.screen, (255, 240, 200), spot, size)
+
+        draw_card(self.screen, (40, 24, 880, 190))
+        if len(self.found) < len(self.story.damages):
+            self.screen.blit(self.big_font.render(f"Look closely at the {item.name.lower()}", True, INK), (70, 40))
+            y = draw_wrapped(self.screen, item.description, self.font, INK, 70, 86, 820)
+            count = f"Click the little glints to find what is broken. Found {len(self.found)} of {len(self.story.damages)}."
+            draw_wrapped(self.screen, count, self.small_font, SOFT_INK, 70, y + 10, 820)
+        elif self.part_number < len(self.story.damages):
+            damage = self.story.damages[self.part_number]
+            heading = f"Part {self.part_number + 1} of {len(self.story.damages)}: {damage['part']}"
+            self.screen.blit(self.big_font.render(heading, True, INK), (70, 40))
+            y = draw_wrapped(self.screen, "It's " + damage["problem"], self.font, INK, 70, 86, 820)
+            draw_wrapped(self.screen, f"{self.story.customer.name} wants you to {self.story.wish}", self.small_font, SOFT_INK, 70, y + 10, 820)
+        else:
+            self.screen.blit(self.big_font.render("The finishing touch", True, INK), (70, 40))
+            intro = self.story.finishing_touch.get("intro", "One last thing before you give it back.")
+            draw_wrapped(self.screen, intro, self.font, INK, 70, 86, 820)
+        if self.working == 0 and len(self.found) == len(self.story.damages):
+            self.screen.blit(self.font.render("What will you do?", True, LIGHT), (50, 446))
+
+    def draw(self):
+        if self.screen_name == "title":
+            self.screen.blit(self.street, (0, 0))
+            self.draw_lantern(742, 320)
+            title = self.title_font.render("Memory Lane", True, LIGHT)
+            self.screen.blit(title, (WIDTH // 2 - title.get_width() // 2, 36))
+            subtitle = self.font.render("home of the golden seams", True, LIGHT)
+            self.screen.blit(subtitle, (WIDTH // 2 - subtitle.get_width() // 2, 96))
+            stats = self.small_font.render(f"Memories kept: {self.shop.lantern}     Coins: {self.shop.coins}", True, WARM)
+            self.screen.blit(stats, (WIDTH // 2 - stats.get_width() // 2, 130))
+
+        elif self.screen_name == "shop":
+            self.draw_shop()
+
+        elif self.screen_name == "bench":
+            self.draw_bench()
+
+        else:                               # shelf or ledger: a paper card over the shop
+            self.screen.blit(self.room, (0, 0))
+            draw_card(self.screen, (30, 20, 900, 620))
+            if self.screen_name == "ledger":
+                self.screen.blit(self.ledger_image, (50, 40))
+            else:
+                self.screen.blit(self.big_font.render("Memory Shelf", True, INK), (60, 34))
+                hint = f"Best score and endings found. Overjoyed customers: {len(self.shop.perfect_repairs())}. Click one to mend it again."
+                if not self.shop.shelf:
+                    hint = "Nothing on the shelf yet. Mend something first."
+                self.screen.blit(self.small_font.render(hint, True, SOFT_INK), (60, 82))
+
+        for button in self.buttons:
+            if self.screen_name == "shelf":
+                button.draw(self.screen, self.small_font)
+            else:
+                button.draw(self.screen, self.font)
+
+        bottom_line = self.message
+        if bottom_line == "" and self.screen_name == "shop":
+            bottom_line = self.hint()
+        if bottom_line:
+            note = self.small_font.render(bottom_line, True, WARM)
+            pygame.draw.rect(self.screen, (34, 24, 20), (40, HEIGHT - 36, note.get_width() + 20, 28), border_radius=8)
+            self.screen.blit(note, (50, HEIGHT - 30))
+            
+    
+    # main loop
+    
+    def run(self):
+        while self.running:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                    if self.screen_name == "shop":
+                        self.advance()
+                    elif self.screen_name == "bench" and len(self.found) < len(self.story.damages):
+                        self.inspect(event.pos)
+                    for button in self.buttons:
+                        if button.is_clicked(event.pos):
+                            self.handle_click(button.value)
+                            break                   # buttons changed
+                elif event.type == pygame.KEYDOWN:
+                    self.handle_key(event)
+            self.update()
+            self.draw()
+            pygame.display.flip()
+            self.clock.tick(60)
+        self.shop.save_game()
+        pygame.quit()
+        
+# The shop ledger chart
+
+def make_chime():
+    """ The bell when a customer comes back for their object.. made with numpy file"""
+    if pygame.mixer.get_init() is None:
+        return None             # no speaker found
+    rate, size, channels = pygame.mixer.get_init()
+    moments = np.linspace(0, 1.5, int(rate * 1.5))
+    wave = np.sin( 2 * np.pi * 660 * moments) + 0.4 * np.sin( 2 * np.pi * 990 * moments)
+    wave = wave * np.exp(-3 * moments)              # the sound fades out like a bell
+    sound = (wave * 6000).astype(np.int16)
+    
+    if channels == 2:
+        sound = np.column_stack((sound, sound))         # stereo needs the sound twice, both left and right
+    return pygame.sndarray.make_sound(sound)
+
+def start_music():
+    try:
+        pygame.mixer.music.load(MUSIC_FILE)
+    except (pygame.error, FileNotFoundError):
+        return False                                # game still works without music
+    pygame.mixer.music.set_volume(0.35)
+    pygame.mixer.music.play(loops =-1)                  # -1 = repeat forever
+    return True
+
+def make_ledger_chart():
+    """read the repairs.csv with pandas and save a chart as ledger.png
+    returns false when there is no repairs yet"""
+    if not os.path.exists(LEDGER_FILE):
+        return False
+    try:
+        repairs = pd.read_csv(LEDGER_FILE)
+    except pd.errors.ParserError:
+        raise SaveFileError("repairs.csv is damaged. Delete the save folder to start a new ledger")
+    if repairs.empty:
+        return False
+    if "best_choices" not in repairs.columns:
+        raise SaveFileError("repairs.csv is from an older version. Delete the save folder to start a new ledger.")
+    
+    # times each reaction happend, same order as in game_data.json
+    reaction_names = [reaction["name"] for reaction in read_data("reactions")]
+    counts = repairs["reaction"].value_counts().reindex(reaction_names, fill_value = 0)
+    average = repairs["score"].mean()
+    
+    #How many times each object was mended, object names, not the ids
+    names = {item["id"]: item["name"] for item in read_data("items")}
+    objects = repairs["object"].map(names).value_counts()
+    
+    figure, ((objects_chart, left), (middle, right)) = plt.subplots(2, 2, figsize=(8.6, 5.7))
+    figure.patch.set_facecolor("#faf3e6")
+    for chart in (objects_chart, left, middle, right):
+        chart.set_facecolor("#faf3e6")              # same paper color as the card behind it
+        
+    objects_chart.barh(objects.index, objects.values, color= "#8c6446")
+    objects_chart.invert_yaxis()            # the most mended object on top
+    objects_chart.tick_params(axis = "y", labelsize = 8)
+    objects_chart.set_title("Objects mended~")
+    objects_chart.set_xlabel("times")
+    left.barh(reaction_names, counts, color = "#c8963c")
+    left.invert_yaxis()                 # overjoyed on top
+    left.set_title("How customers felt~")
+    left.set_xlabel("Customers~")
+    
+    repair_numbers = range(1, len(repairs) + 1)
+    middle.plot(repair_numbers, repairs["score"], marker = "o", color= "#3c2d23")
+    middle.axhline(average, color = "#c8963c", linestyle= "--", label = f"average {average: .0f}")
+    middle.set_ylim(0, 105)
+    middle.set_title("Score Of Every Repair")
+    middle.set_xlabel("Repair Number")
+    middle.legend()
+    
+    # Each repair has 3 parts
+    
+    their_way = repairs["best_choices"].sum()
+    other_way = len(repairs) * 3 - their_way
+    right.pie([their_way, other_way], labels= ["their way", "another way"], colors = ["#c8963c", "#d8cbb8"], autopct = "%.0f%%")
+    right.set_title("Mended the way\nthey wished")
+    
+    figure.suptitle(f"Shop Ledger: {len(repairs)} repairs so far")
+    figure.tight_layout()
+    figure.savefig(LEDGER_CHART, dpi = 100)
+    plt.close(figure)
+    return True
+
+if __name__ == "__main__":
+    Game().run()
