@@ -1,0 +1,2493 @@
+{
+  "reactions": [
+    { "id": "overjoyed", "name": "Overjoyed", "min_score": 80 },
+    { "id": "moved", "name": "Moved", "min_score": 60 },
+    { "id": "content", "name": "Content", "min_score": 40 },
+    { "id": "so_so", "name": "So-so", "min_score": 20 },
+    { "id": "disappointed", "name": "A little disappointed", "min_score": 0 }
+  ],
+  "tools": [
+    {
+      "id": "wood_glue",
+      "name": "Wood glue",
+      "group": "Gluing",
+      "description": "Strong wood glue. Does bamboo and handles too.",
+      "stock": 5
+    },
+    {
+      "id": "ceramic_glue",
+      "name": "Ceramic glue",
+      "group": "Gluing",
+      "description": "For broken clay and pottery.",
+      "stock": 5
+    },
+    {
+      "id": "rice_paste",
+      "name": "Rice paste",
+      "group": "Gluing",
+      "description": "Old-school paper glue, used in Korea and Thailand. Soft, gentle.",
+      "stock": 5
+    },
+    {
+      "id": "food_safe_sealant",
+      "name": "Food-safe sealant",
+      "group": "Gluing",
+      "description": "Seals jars so they can hold food again. Won't poison anyone.",
+      "stock": 5
+    },
+    {
+      "id": "needle_thread",
+      "name": "Needle and thread",
+      "group": "Sewing",
+      "description": "Basic sewing kit. Seams, hems, buttons, the usual.",
+      "stock": 5
+    },
+    {
+      "id": "kantha_thread",
+      "name": "Kantha thread",
+      "group": "Sewing",
+      "description": "For the running stitch the Bengali grandmothers use.",
+      "stock": 5
+    },
+    {
+      "id": "patch_fabric",
+      "name": "Patch fabric",
+      "group": "Sewing",
+      "description": "Soft cloth pieces for patching tears.",
+      "stock": 5
+    },
+    {
+      "id": "stuffing",
+      "name": "Stuffing",
+      "group": "Sewing",
+      "description": "Fresh filling for toys and cushions.",
+      "stock": 5
+    },
+    {
+      "id": "soft_brush",
+      "name": "Soft brush",
+      "group": "Cleaning",
+      "description": "Lifts dust without scratching anything.",
+      "stock": 5
+    },
+    {
+      "id": "mild_soap",
+      "name": "Mild soap",
+      "group": "Cleaning",
+      "description": "Gentle soap. Good for old fabric and old surfaces.",
+      "stock": 5
+    },
+    {
+      "id": "polish",
+      "name": "Polish",
+      "group": "Cleaning",
+      "description": "Gets the shine back on metal and lacquer.",
+      "stock": 5
+    },
+    {
+      "id": "rust_oil",
+      "name": "Rust oil",
+      "group": "Cleaning",
+      "description": "Loosens rust, oils small moving parts.",
+      "stock": 5
+    },
+    {
+      "id": "tiny_screwdriver",
+      "name": "Tiny screwdriver",
+      "group": "Mechanical",
+      "description": "For small screws in clocks, locks and boxes.",
+      "stock": 5
+    },
+    {
+      "id": "tweezers",
+      "name": "Tweezers",
+      "group": "Mechanical",
+      "description": "For bending pins, links and reeds. Very carefully.",
+      "stock": 5
+    },
+    {
+      "id": "spare_parts",
+      "name": "Spare parts",
+      "group": "Mechanical",
+      "description": "Springs, reeds, strings, clasps, small links. The bits drawer.",
+      "stock": 5
+    },
+    {
+      "id": "gold_lacquer",
+      "name": "Gold lacquer",
+      "group": "Finishing",
+      "description": "The shop's gold seams. Makes a crack look beautiful instead of hiding it.",
+      "stock": 5
+    },
+    {
+      "id": "ottchil_pearl",
+      "name": "Ottchil with mother-of-pearl",
+      "group": "Finishing",
+      "description": "Korean lacquer plus shell bits, for najeon boxes.",
+      "stock": 5
+    },
+    {
+      "id": "mulberry_paper",
+      "name": "Mulberry paper",
+      "group": "Finishing",
+      "description": "Thin strong paper for mending letters and umbrellas.",
+      "stock": 5
+    },
+    {
+      "id": "flat_press",
+      "name": "Flat press",
+      "group": "Finishing",
+      "description": "Flattens paper and holds glued stuff while it dries.",
+      "stock": 5
+    },
+    {
+      "id": "palm_strips",
+      "name": "Palm-leaf strips",
+      "group": "Finishing",
+      "description": "For weaving palm-leaf fans back together.",
+      "stock": 5
+    },
+    {
+      "id": "paints_brush",
+      "name": "Paints and fine brush",
+      "group": "Finishing",
+      "description": "Small painted details, faded ink, that kind of thing.",
+      "stock": 5
+    },
+    {
+      "id": "varnish",
+      "name": "Varnish",
+      "group": "Finishing",
+      "description": "Clear coat. Protects the surface.",
+      "stock": 5
+    }
+  ],
+  "items": [
+    {
+      "id": "quilt",
+      "name": "Quilt",
+      "class": "FabricItem",
+      "description": "A quilt stitched from old clothes, layer on layer.",
+      "stories": ["kantha_01", "quilt_02"]
+    },
+    {
+      "id": "fan",
+      "name": "Palm-leaf hand fan",
+      "class": "FabricItem",
+      "description": "A taal pakha - woven palm leaf with a cloth border.",
+      "stories": ["fan_01", "fan_02"]
+    },
+    {
+      "id": "harmonium",
+      "name": "Harmonium",
+      "class": "MechanicalItem",
+      "description": "Wooden box of reeds and bellows. Breathes music, basically.",
+      "stories": ["harmonium_01", "harmonium_02"]
+    },
+    {
+      "id": "letter",
+      "name": "Letter",
+      "class": "PaperItem",
+      "description": "Folded paper that still has someone's handwriting on it.",
+      "stories": ["letter_01", "letter_02"]
+    },
+    {
+      "id": "musicbox",
+      "name": "Music box",
+      "class": "MechanicalItem",
+      "description": "Small box, plays one song when you wind it.",
+      "stories": ["musicbox_01", "musicbox_02"]
+    },
+    {
+      "id": "najeon",
+      "name": "Mother-of-pearl box",
+      "class": "WoodItem",
+      "description": "Black lacquer box inlaid with shining shell. Najeon style.",
+      "stories": ["najeon_01", "najeon_02"]
+    },
+    {
+      "id": "onggi",
+      "name": "Onggi jar",
+      "class": "CeramicItem",
+      "description": "Brown clay jar that breathes. Made for kimchi and doenjang.",
+      "stories": ["onggi_01", "onggi_02"]
+    },
+    {
+      "id": "gear",
+      "name": "Engineering gear necklace",
+      "class": "MetalItem",
+      "description": "Small metal gear on a chain. Engineering students wear these.",
+      "stories": ["gear_01", "gear_02"]
+    },
+    {
+      "id": "guitar",
+      "name": "Acoustic guitar",
+      "class": "WoodItem",
+      "description": "Wooden guitar. Six strings. Lots of stories.",
+      "stories": ["guitar_01", "guitar_02"]
+    },
+    {
+      "id": "umbrella",
+      "name": "Bo Sang umbrella",
+      "class": "PaperItem",
+      "description": "Hand-painted paper umbrella from Bo Sang, near Chiang Mai.",
+      "stories": ["umbrella_02", "umbrella_01"]
+    },
+    {
+      "id": "watch",
+      "name": "Pocket watch",
+      "class": "MechanicalItem",
+      "description": "Round watch on a chain. Ticks in your pocket.",
+      "stories": ["watch_02", "watch_01"]
+    },
+    {
+      "id": "teddy",
+      "name": "Teddy bear",
+      "class": "FabricItem",
+      "description": "A very loved bear. Bit flat from years of hugs.",
+      "stories": ["teddy_01", "teddy_02"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "kantha_01",
+      "object": "quilt",
+      "culture": "Bengali",
+      "title": "Tithi and Didima's saris",
+      "customer": {
+        "name": "Tithi",
+        "age": 24,
+        "about": "PhD student in Seoul. Keeps the folded quilt pressed against her chest the whole time, like someone might take it.",
+        "look": { "hair": "long", "skin": "brown" }
+      },
+      "wish": "mend it by hand the way Didima would have, and keep every faded sari exactly as it is.",
+      "story": [
+        "\"Sorry, sorry, I know it looks like an old blanket. It's not. It's a kantha.\"",
+        "\"My Didima made it for me before I came to Korea. She sat on the verandah for three months, stitching, stitching. Her eyes were already weak.\"",
+        "\"Every layer is one of her saris. This blue one she wore to my annaprashan. This red border... that's from her wedding sari. She cut it herself. Ma was so angry.\"",
+        "\"She said, 'Bidesh-e thanda lagbe. When you miss home, wrap this.' It's cold abroad.\"",
+        "\"It still smells a little like her. Mustard oil and that Boroline cream. I don't wash it much because I'm scared the smell will go.\"",
+        "\"She passed away last winter. I couldn't go home for her shraddha. I had exams. I watched it on a video call, in my room, wrapped in this.\"",
+        "\"Last week I finally washed it. The machine tore it right through the middle.\"",
+        "\"I know it's only thread. But I feel like I tore her.\""
+      ],
+      "damages": [
+        {
+          "part": "The tear",
+          "problem": "a long rip through the middle layers.",
+          "choices": [
+            {
+              "text": "Hand-stitch it with kantha running stitch, following Didima's lines",
+              "tools": ["kantha_thread"],
+              "points": 30
+            },
+            {
+              "text": "Sew a neat seam with a machine",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            {
+              "text": "Cover it with an iron-on patch",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The red border",
+          "problem": "her wedding sari, fraying at the edge.",
+          "choices": [
+            {
+              "text": "Fold the edge and hem it by hand with red thread",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            {
+              "text": "Sew a new red ribbon over it",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            {
+              "text": "Cut the frayed border off and hem it straight",
+              "tools": ["needle_thread"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The faded saris",
+          "problem": "soft and pale, with an old yellow haldi stain in one corner.",
+          "choices": [
+            {
+              "text": "Wash it gently in cold water and leave the stain",
+              "tools": ["mild_soap"],
+              "points": 30
+            },
+            { "text": "Send it for dry cleaning", "tools": [], "points": 15 },
+            {
+              "text": "Soak it until every stain is gone",
+              "tools": ["mild_soap"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Fold it with a few dried neem leaves inside, the way Didima stored it",
+            "points": 10
+          },
+          { "text": "Put it in a plastic bag", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She unfolds it and finds the neem leaves. She laughs, then covers her face. \"Didima always did this. Always. It feels like she folded it.\" She wraps it around her shoulders and doesn't take it off.",
+        "moved": "\"The stitches look like hers. Small and a little crooked. Thank you for not making it perfect.\"",
+        "content": "\"It's whole again. I can sleep under it tonight. That's enough.\"",
+        "so_so": "\"It's fixed... but the edge is different now. Her sari is a little shorter. It's okay. It's okay.\"",
+        "disappointed": "\"It's so clean. It smells like nothing now.\" She holds it for a long time. \"No, it's not your fault. I'll remember the smell. I have to.\""
+      }
+    },
+    {
+      "id": "harmonium_01",
+      "object": "harmonium",
+      "culture": "Bengali",
+      "title": "Ritwik and Friday mornings",
+      "customer": {
+        "name": "Ritwik",
+        "age": 30,
+        "about": "software engineer. Carries the harmonium in both arms like a sleeping kid and won't let you help.",
+        "look": { "hair": "short", "skin": "brown" }
+      },
+      "wish": "make it play again for Baba, and keep the little paper labels Baba wrote on the keys.",
+      "story": [
+        "\"Careful, careful, it's heavier than it looks. Like my Baba's temper.\" He laughs, but only a little.",
+        "\"Every Friday morning, after luchi, Baba sat me on the floor next to this. Sa, Re, Ga, Ma. I hated it. I wanted to play cricket.\"",
+        "\"He wrote the sargam on tiny paper labels and stuck them on the keys, so I would stop pressing the wrong ones. Look, his handwriting. A school teacher's handwriting, so neat.\"",
+        "\"Now Baba forgets things. My name, some days. Whether he ate. Which year it is.\"",
+        "\"But when I play 'Purano shei diner kotha', he sings every word. Every single word. His eyes come back, just for those four minutes.\"",
+        "\"Last month the bellows tore. And the Sa key went silent. The first note, the one everything starts from.\"",
+        "\"Without it, I can't bring him back. Not even for four minutes.\" He looks down at the keys. \"Please. Make it breathe again.\""
+      ],
+      "damages": [
+        {
+          "part": "The bellows",
+          "problem": "a tear in the folds, so air leaks out.",
+          "choices": [
+            {
+              "text": "Patch the tear from inside with soft fabric",
+              "tools": ["patch_fabric"],
+              "points": 30
+            },
+            {
+              "text": "Replace the whole bellows with new ones",
+              "tools": ["spare_parts"],
+              "points": 15
+            },
+            { "text": "Seal it with tape", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The Sa reed",
+          "problem": "silent, the first note is missing.",
+          "choices": [
+            {
+              "text": "Fit a spare reed and tune it to Sa",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Clean the old reed with a soft brush",
+              "tools": ["soft_brush"],
+              "points": 15
+            },
+            {
+              "text": "Leave it, the other notes still work",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The key labels",
+          "problem": "Baba's handwritten sargam, peeling at the corners.",
+          "choices": [
+            {
+              "text": "Stick them back gently with rice paste",
+              "tools": ["rice_paste"],
+              "points": 30
+            },
+            { "text": "Cover them with clear tape", "tools": [], "points": 15 },
+            {
+              "text": "Replace them with neat printed labels",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Play the first notes of \"Purano shei diner kotha\" before handing it back",
+            "points": 10
+          },
+          { "text": "Cover it with a cloth and hand it over", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He presses Sa. The note fills the shop, warm and round. He closes his eyes and starts singing, very softly. \"Baba is going to sing tonight.\" He doesn't wipe his tears. He just keeps playing.",
+        "moved": "He touches each paper label, one by one. \"Still his. Still neat. Thank you for not taking his handwriting away.\"",
+        "content": "\"It breathes again. Okay. Friday morning, then. Like always.\"",
+        "so_so": "\"It plays... the Sa sounds a little thin. Maybe Baba won't notice. Maybe he will.\"",
+        "disappointed": "He sees the new printed labels and goes quiet. \"They're very clean.\" A long pause. \"I'll write them again myself. In his style. It's okay. Thank you for trying.\""
+      }
+    },
+    {
+      "id": "harmonium_02",
+      "object": "harmonium",
+      "culture": "Bengali",
+      "title": "Rimi's first Ashtami",
+      "customer": {
+        "name": "Rimi",
+        "age": 16,
+        "about": "still in her school uniform, plait coming loose. Talks very fast when she's nervous, which is right now.",
+        "look": { "hair": "long", "skin": "brown" }
+      },
+      "wish": "make it loud, tuned and ready for the stage, like new. Dadu's harmonium deserves a proper performance.",
+      "story": [
+        "\"Hi! Sorry! Is it okay that it's this big? My cousin helped me carry it on the bus. People stared.\"",
+        "\"It's my Dadu's. For forty years he played it at our para's Durga Puja, on Ashtami night, on the little stage under the lights.\"",
+        "\"Everyone in the para knows his songs. The aunties sing along, the kids dance in front of the stage, and Dadu smiles the whole time, even when he plays a wrong note.\"",
+        "\"This year his hands shake too much. He tried in the evening and stopped after one song. He said 'Ar pari na, Rimi.' I can't anymore.\"",
+        "\"So I said I'll play. I've been practising every night. But the keys stick, and some notes sound like a sick cat.\"",
+        "\"He'll be sitting in the front row. I want him to hear it sound the way it sounded when he was young.\"",
+        "She grips the strap. \"If I mess up in front of the whole para, at least the harmonium shouldn't.\""
+      ],
+      "damages": [
+        {
+          "part": "The reeds",
+          "problem": "out of tune, some notes sour.",
+          "choices": [
+            {
+              "text": "Tune every reed carefully with tweezers",
+              "tools": ["tweezers"],
+              "points": 30
+            },
+            {
+              "text": "Tune only the worst few reeds",
+              "tools": ["tweezers"],
+              "points": 15
+            },
+            {
+              "text": "Leave them, she can avoid those notes",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The keys",
+          "problem": "sticky, some don't come back up.",
+          "choices": [
+            {
+              "text": "Clean under the keys and loosen them with a tiny screwdriver",
+              "tools": ["tiny_screwdriver"],
+              "points": 30
+            },
+            {
+              "text": "Wipe the keys on top with a cloth",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Press them hard until they move",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The wooden case",
+          "problem": "a crack along the side, dull and scratched.",
+          "choices": [
+            {
+              "text": "Glue the crack and varnish the case smooth and bright",
+              "tools": ["wood_glue", "varnish"],
+              "points": 30
+            },
+            {
+              "text": "Glue the crack only",
+              "tools": ["wood_glue"],
+              "points": 15
+            },
+            { "text": "Cover the crack with tape", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tuck a small card inside the lid: \"Dadu's harmonium, Rimi's first Ashtami\"",
+            "points": 10
+          },
+          { "text": "Wipe it down and hand it over", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She plays one line and her mouth falls open. \"It sounds like the old recordings! Like Dadu's!\" She finds the card and hugs the harmonium, then hugs you, then apologises for hugging you. \"Front row, Dadu. Front row.\"",
+        "moved": "\"It sounds so clear. I think Dadu will close his eyes when I play. He always does that when he's happy.\"",
+        "content": "\"Okay, okay, it works! Now I just have to stop shaking.\"",
+        "so_so": "\"It's better... but one key still sticks a bit. I'll just play around it. I hope.\"",
+        "disappointed": "She tries a song and stops halfway. \"It still sounds a bit sour.\" She smiles anyway. \"Dadu says the heart matters more than the tune. I'll play with heart, then. Thank you.\""
+      }
+    },
+    {
+      "id": "fan_01",
+      "object": "fan",
+      "culture": "Bengali",
+      "title": "Ishita and Thakuma's power-cut stories",
+      "customer": {
+        "name": "Ishita",
+        "age": 21,
+        "about": "exchange student, big headphones around her neck. Fans herself with the broken fan out of habit, then notices and laughs.",
+        "look": { "hair": "long", "skin": "brown" }
+      },
+      "wish": "mend the palm leaf, and keep the border Thakuma sewed from her own old sari.",
+      "story": [
+        "\"Okay, this will sound so random. It's a hand fan. We call it taal pakha. It's made of palm leaf.\"",
+        "\"In Kolkata, summer nights, the electricity used to go. Load-shedding. Total darkness, so hot you can't breathe.\"",
+        "\"My Thakuma would lie next to me and fan me with this. Slowly, slowly, all night. And tell me stories from Thakurmar Jhuli. The demons, the princes, the talking birds.\"",
+        "\"She sewed this green border from her old sari, the one she wore when she was young. She said, 'Ei paar ta amar chhoto belar.' This border is from when I was little.\"",
+        "\"I always fell asleep before the story ended. Always. I still don't know how half of them finish.\"",
+        "\"When I came to Korea, she put it in my suitcase without telling me. I found it on my first night. I cried so much my roommate thought someone died.\"",
+        "\"Yesterday I sat on my bag and heard it crack.\" She turns it over in her hands. \"Thakuma is 88. I call her every Sunday. I can't tell her I broke it. I just can't.\""
+      ],
+      "damages": [
+        {
+          "part": "The palm leaf",
+          "problem": "split down the middle.",
+          "choices": [
+            {
+              "text": "Weave in new palm-leaf strips to close the split",
+              "tools": ["palm_strips"],
+              "points": 30
+            },
+            {
+              "text": "Glue a sheet of paper behind it",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Cut off the split half", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The sari border",
+          "problem": "coming loose along one side.",
+          "choices": [
+            {
+              "text": "Hand-stitch it back with needle and thread",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            { "text": "Glue it back on", "tools": ["wood_glue"], "points": 15 },
+            { "text": "Replace it with a new ribbon", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The handle",
+          "problem": "a small crack in the bamboo.",
+          "choices": [
+            {
+              "text": "Glue it and bind it tight with thread",
+              "tools": ["wood_glue", "needle_thread"],
+              "points": 30
+            },
+            { "text": "Wrap it in tape", "tools": [], "points": 15 },
+            {
+              "text": "Swap it for a new plastic handle",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Fan her once with it, slowly, before handing it back",
+            "points": 10
+          },
+          { "text": "Put it in a flat box", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "You fan her once, slowly. She closes her eyes. \"That's... exactly how she did it.\" She smiles with her whole face. \"Sunday I'll ask her how the stories end. All of them. I have time now.\"",
+        "moved": "She runs her finger along the green border. \"Still hers. You can't buy this colour anymore. Thank you.\"",
+        "content": "\"It's whole! Okay, I can call her without feeling guilty now.\"",
+        "so_so": "\"It works, but it feels stiffer. It doesn't move the air the same way. Maybe I'll get used to it.\"",
+        "disappointed": "She sees the new ribbon. \"Oh. The border...\" She nods slowly. \"It's okay. Her stories are still in my head. They don't need a border. Thank you.\""
+      }
+    },
+    {
+      "id": "fan_02",
+      "object": "fan",
+      "culture": "Bengali",
+      "title": "Ananya and her turn",
+      "customer": {
+        "name": "Ananya",
+        "age": 28,
+        "about": "junior doctor, hospital ID still on. Looks like she hasn't slept, and also like she's used to it.",
+        "look": { "hair": "bun", "skin": "brown" }
+      },
+      "wish": "make the fan strong and usable again, like new, because now it is her turn to fan Baba.",
+      "story": [
+        "\"Hi. Sorry, I have thirty minutes before my shift. I'll be quick.\"",
+        "\"This was my Baba's fan. When I was studying for my class 10 board exams, there were power cuts every night.\"",
+        "\"Baba worked all day in a hardware shop. Then he sat behind me all night and fanned me, so I could study. All night. He never once said he was tired.\"",
+        "\"Sometimes I woke up at my desk at 3 a.m. and he was asleep sitting up, still moving the fan in his sleep.\"",
+        "\"I passed with the highest marks in my school. He told every single customer for a year. Every single one.\"",
+        "\"Now Baba is 64. His heart is weak. He came to visit me in Korea and the summer here is too hot for him. The air conditioner makes him cough.\"",
+        "She holds the fan carefully, like a patient's wrist. \"He says he's fine. Baba always says he's fine. I just want to sit behind him this time.\""
+      ],
+      "damages": [
+        {
+          "part": "The leaf edge",
+          "problem": "broken and ragged.",
+          "choices": [
+            {
+              "text": "Rebuild the edge with new palm-leaf strips",
+              "tools": ["palm_strips"],
+              "points": 30
+            },
+            {
+              "text": "Trim the broken edge smooth",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Leave it as it is", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The handle",
+          "problem": "loose, it wobbles in the hand.",
+          "choices": [
+            {
+              "text": "Glue it and bind it tight",
+              "tools": ["wood_glue", "needle_thread"],
+              "points": 30
+            },
+            { "text": "Wrap it in tape", "tools": [], "points": 15 },
+            { "text": "Leave it, it still holds", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The leaf surface",
+          "problem": "dusty, with small mould spots.",
+          "choices": [
+            {
+              "text": "Brush it gently and dry it in the sun",
+              "tools": ["soft_brush"],
+              "points": 30
+            },
+            { "text": "Wipe it with a damp cloth", "tools": [], "points": 15 },
+            { "text": "Soak it in water to wash it", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tuck in a small note: \"Ebar amar pala, Baba.\" Now it's my turn.",
+            "points": 10
+          },
+          { "text": "Wrap it in a bag", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She reads the note and laughs, surprised, then her eyes fill. \"How did you know? That's exactly what I wanted to say.\" She fans herself once. \"Strong. Like him. Tonight he sleeps, and I stay awake.\"",
+        "moved": "\"It feels like his fan again. Light, steady. He'll recognise it the second he holds it.\"",
+        "content": "\"Perfect, it works. Okay, I have to run. Thank you, really.\"",
+        "so_so": "\"It's usable... but the handle still moves a bit. I'll hold it carefully. I'm good at careful.\"",
+        "disappointed": "The leaf has gone soft and wavy from the water. She is quiet. \"Ah. It won't move air like this.\" She puts it gently in her bag anyway. \"I'll keep it. I'll buy him a new one too. Thank you for trying.\""
+      }
+    },
+    {
+      "id": "letter_01",
+      "object": "letter",
+      "culture": "Bengali",
+      "title": "Sayan and Ma's last letter",
+      "customer": {
+        "name": "Sayan",
+        "age": 45,
+        "about": "shipyard engineer in Ulsan for twenty years. Broad shoulders, soft voice. Keeps the letter in a plastic folder and presses it flat with his palm.",
+        "look": { "hair": "short", "skin": "brown" }
+      },
+      "wish": "make every word readable again, without losing his Ma's handwriting.",
+      "story": [
+        "\"Hello, hello. Sorry, my English is a little shipyard English.\" He smiles. \"I hope it's okay.\"",
+        "\"When I came to Korea, phone calls were too expensive. So every month my Ma wrote me a letter. Blue inland letter, you know? One sheet, you fold it and it becomes its own envelope.\"",
+        "\"Even after video calls came, she never stopped. She said, 'Phone-e mon bhore na.' The phone doesn't fill the heart.\"",
+        "\"Every letter starts the same. 'Bubai, thik achhis?' Bubai is my pet name at home. Bubai, are you okay? I was 25. Then 35. Then 45. Still Bubai.\"",
+        "\"In spring she passed away. This was her last letter. She wrote about the mango tree, and that the neighbour's cat had kittens, and that I should eat properly.\"",
+        "\"I keep it in my jacket. Last week, at the bus stop, I read it again in the rain. Like an idiot. The ink ran.\"",
+        "He presses the folder flat again. \"Now I can't read the first line. The 'Bubai' part. That's the part I need the most.\""
+      ],
+      "damages": [
+        {
+          "part": "The ink",
+          "problem": "blurred by rain, the first line is almost gone.",
+          "choices": [
+            {
+              "text": "Darken only the faded strokes with a fine brush, following her own shapes",
+              "tools": ["paints_brush"],
+              "points": 30
+            },
+            {
+              "text": "Let it dry slowly and leave the ink as it is",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Rewrite the whole letter in fresh, clear ink",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The fold",
+          "problem": "torn along the crease where he opened it so many times.",
+          "choices": [
+            {
+              "text": "Mend it from behind with mulberry paper and rice paste",
+              "tools": ["mulberry_paper", "rice_paste"],
+              "points": 30
+            },
+            {
+              "text": "Hold it together with clear tape",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Cut along the tear and glue both halves onto card",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The paper",
+          "problem": "wrinkled and wavy from the rain.",
+          "choices": [
+            {
+              "text": "Flatten it slowly in a flat press with soft blotting paper",
+              "tools": ["flat_press"],
+              "points": 30
+            },
+            {
+              "text": "Put it under a stack of heavy books",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Iron it flat", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Fold it back along Ma's old creases, the way she sent it",
+            "points": 10
+          },
+          { "text": "Keep it flat in a new plastic sleeve", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He unfolds it along her creases and reads the first line out loud, very quietly. \"Bubai, thik achhis.\" He laughs, and his shoulders shake. \"Haan, Ma. Ami thik achhi.\" Yes, Ma. I'm okay.",
+        "moved": "\"Her handwriting. Still hers, every curve. Thank you for not making it neat.\"",
+        "content": "\"I can read it again. That's everything. Thank you, really.\"",
+        "so_so": "\"Most of it I can read... the first word is still a little blurry. But I know what it says. I'll always know.\"",
+        "disappointed": "He looks at the fresh, clear ink for a long time. \"This is very easy to read.\" He folds it carefully. \"But it isn't her hand anymore. It's alright. She is in here.\" He touches his chest. \"Thank you.\""
+      }
+    },
+    {
+      "id": "musicbox_01",
+      "object": "musicbox",
+      "culture": "Korean",
+      "title": "Seo-yeon and the village halmeoni left behind",
+      "customer": {
+        "name": "Seo-yeon",
+        "age": 27,
+        "about": "office worker, came straight from work. Bows twice and apologises for coming so late.",
+        "look": { "hair": "long", "skin": "light" }
+      },
+      "wish": "hear the song again for her halmeoni, and keep the hometown name scratched under the base.",
+      "story": [
+        "\"Jeosonghamnida, I know you are closing. It will only take a minute.\"",
+        "\"This is my halmeoni's. She is in a care home in Bundang now. She doesn't remember my name most days.\"",
+        "\"But every night she asks the nurses for this. It plays 'Spring in My Hometown'. Nae-ga sal-deon gohyang-eun... the hometown where I lived.\"",
+        "\"She left her village in Andong when she was fifteen, to work in a sewing factory in Seoul. She sent every won home so her little brothers could go to school. She always said she would go back one spring. She never did.\"",
+        "\"On her first night in the factory dormitory, she scratched the name of her village under the base with a hairpin. Andong. So she would never forget where she was from.\"",
+        "\"Two nights ago it started playing wrong notes. Then it stopped. She cried until morning. The nurse said she kept saying, 'Eomma, the song is broken.'\"",
+        "\"She doesn't know me anymore. But she knows this song.\" She stops and looks at the floor. \"Please. I'll pay anything.\""
+      ],
+      "damages": [
+        {
+          "part": "The cylinder",
+          "problem": "a few tiny pins are bent, so the notes come out wrong.",
+          "choices": [
+            {
+              "text": "Straighten each pin carefully with tweezers",
+              "tools": ["tweezers"],
+              "points": 30
+            },
+            {
+              "text": "File all the pins to the same height",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Replace the cylinder with a new one (it would play a different song)",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The base",
+          "problem": "dusty, with \"Andong\" scratched by a hairpin.",
+          "choices": [
+            {
+              "text": "Clean around the letters with a soft brush",
+              "tools": ["soft_brush"],
+              "points": 30
+            },
+            {
+              "text": "Varnish the base to protect it",
+              "tools": ["varnish"],
+              "points": 15
+            },
+            {
+              "text": "Sand the base smooth and clean",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The spring",
+          "problem": "weak and tired, the song slows and stops.",
+          "choices": [
+            {
+              "text": "Replace it with a new spring of the same size",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Clean and oil the old spring",
+              "tools": ["rust_oil"],
+              "points": 15
+            },
+            { "text": "Wind it extra tight", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Write the first line of the song on a small card for the nurses, so they know what it is",
+            "points": 10
+          },
+          { "text": "Wrap it in a box", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She winds it in the shop. The song plays all the way through. Seo-yeon holds her mouth with both hands. \"Halmeoni will sleep tonight.\" At the door she turns back and bows very low, for a long time.",
+        "moved": "She runs her thumb over the scratched name. \"Andong is still here. Thank you for keeping it. She gave her whole spring to her brothers. At least the box remembers where she came from.\"",
+        "content": "\"It plays again. Jeongmal gamsahamnida. I'll take it to her tonight.\"",
+        "so_so": "\"It plays... but one part sounds different. Maybe she won't notice. I hope she won't notice.\"",
+        "disappointed": "She turns it over. The name is gone. She is quiet for a long time. \"It's alright. She doesn't remember it either.\" She smiles, but her eyes don't. \"Thank you for trying.\""
+      }
+    },
+    {
+      "id": "letter_02",
+      "object": "letter",
+      "culture": "Korean",
+      "title": "Min-jae and 547 letters",
+      "customer": {
+        "name": "Min-jae",
+        "age": 23,
+        "about": "just finished his military service, hair still short. Carries a shoebox tied with a hair tie.",
+        "look": { "hair": "short", "skin": "light" }
+      },
+      "wish": "flatten and mend every letter so he can read them all aloud to his eomma in hospital.",
+      "story": [
+        "\"Annyeonghaseyo. Um, this might be a lot. It's 547 letters.\"",
+        "\"When I went to the army, my eomma wrote to me every single day. Every day for eighteen months. Even on Chuseok. Even when she had the flu.\"",
+        "\"They were so boring. 'Ate kimchi jjigae. The neighbour's dog barked. Wear your socks.' I made fun of them with my friends.\"",
+        "\"But on bad nights, when training was hard, I read them under my blanket with a torch. All of them. Some I read fifty times.\"",
+        "\"I kept them in my bag the whole time. They got crushed, wet, torn. Some she wrote in pencil, and it's fading now.\"",
+        "\"Last month she had surgery. She's okay, she's okay. But she sleeps a lot. The doctor said hearing familiar things helps.\"",
+        "\"So I want to read them to her. All 547. She wrote one every day for me.\" He looks at the box. \"Now I'll read one every day for her.\""
+      ],
+      "damages": [
+        {
+          "part": "The paper",
+          "problem": "crumpled and creased from his bag.",
+          "choices": [
+            {
+              "text": "Flatten them slowly in a flat press",
+              "tools": ["flat_press"],
+              "points": 30
+            },
+            { "text": "Smooth them out by hand", "tools": [], "points": 15 },
+            { "text": "Iron them flat", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The edges",
+          "problem": "many are torn at the folds.",
+          "choices": [
+            {
+              "text": "Mend them from behind with mulberry paper and rice paste",
+              "tools": ["mulberry_paper", "rice_paste"],
+              "points": 30
+            },
+            { "text": "Hold them with clear tape", "tools": [], "points": 15 },
+            { "text": "Trim off the torn edges", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The pencil",
+          "problem": "fading on the oldest letters.",
+          "choices": [
+            {
+              "text": "Seal the pencil with a very light coat of varnish so it stops fading",
+              "tools": ["varnish"],
+              "points": 30
+            },
+            {
+              "text": "Store them away from light and leave them as they are",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Trace over her words in pen", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Number every letter in order, 1 to 547, on a small tab so he can read them day by day",
+            "points": 10
+          },
+          { "text": "Put them back in the shoebox", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He sees the little numbered tabs and laughs out loud. \"Day 1. 'Did you eat?'\" His voice cracks. \"Of course that's day 1. Thank you. Jeongmal, jeongmal gamsahamnida.\"",
+        "moved": "\"Her pencil is still here. Even the smudges where her hand rested. She'll hear her own words.\"",
+        "content": "\"I can read all of them now. Okay. Starting tonight.\"",
+        "so_so": "\"Most are fine... the edges look a bit cut, but the words are there. That's what matters.\"",
+        "disappointed": "He sees the pen tracing over her pencil. \"Ah. It's my handwriting now, kind of.\" He nods slowly. \"It's okay. She'll still know the words. Thank you.\""
+      }
+    },
+    {
+      "id": "najeon_01",
+      "object": "najeon",
+      "culture": "Korean",
+      "title": "Ha-eun and three brides",
+      "customer": {
+        "name": "Ha-eun",
+        "age": 29,
+        "about": "nurse, getting married next month. Holds the box like it might break if she breathes on it.",
+        "look": { "hair": "long", "skin": "light" }
+      },
+      "wish": "restore it fully with ottchil and new mother-of-pearl, like new, so it can start its third wedding shining.",
+      "story": [
+        "\"Annyeonghaseyo. My mother said you're the only shop she trusts with this.\"",
+        "\"It's najeon. Mother-of-pearl on black lacquer. Look, two cranes flying over pine trees.\"",
+        "\"My halmeoni gave it to my eomma when she got married. Eomma kept her wedding ring in it. And my baby hanbok ribbon from my first birthday.\"",
+        "\"Eomma is not a talking person. She never says 'I love you'. When I told her I'm getting married, she just said, 'Did you eat?' and went into her room.\"",
+        "\"The next morning, this was on my desk. With a note. 'Now it's yours.' That's all. Three words.\"",
+        "\"I cried for an hour. Then I dropped it while packing.\" She winces. \"One crane lost its wing. Some pine needles came off too.\"",
+        "\"I want it to be perfect for the wedding. Halmeoni's box, eomma's box. Now mine. I don't want to be the one who broke it.\""
+      ],
+      "damages": [
+        {
+          "part": "The inlay",
+          "problem": "a crane's wing and some pine needles have fallen out.",
+          "choices": [
+            {
+              "text": "Cut new mother-of-pearl to the same shape and set it with ottchil",
+              "tools": ["ottchil_pearl"],
+              "points": 30
+            },
+            {
+              "text": "Fill the gaps with ottchil only",
+              "tools": ["ottchil_pearl"],
+              "points": 15
+            },
+            {
+              "text": "Stick on plastic pearl stickers",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The lacquer",
+          "problem": "dull and cloudy after many years.",
+          "choices": [
+            {
+              "text": "Polish it slowly until it shines deep black again",
+              "tools": ["polish"],
+              "points": 30
+            },
+            { "text": "Dust it with a soft cloth", "tools": [], "points": 15 },
+            { "text": "Leave it as it is", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The lock",
+          "problem": "loose, the lid won't stay closed.",
+          "choices": [
+            {
+              "text": "Tighten and fix it with a tiny screwdriver",
+              "tools": ["tiny_screwdriver"],
+              "points": 30
+            },
+            {
+              "text": "Tie the lid closed with a ribbon",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Take the lock off", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Put a small card inside: \"Halmeoni, Eomma, Ha-eun\"",
+            "points": 10
+          },
+          { "text": "Wrap it in a cloth", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She opens it and the crane catches the light, both wings shining. Then she finds the card with three names. She sits down, very suddenly. \"I'm going to show Eomma. She won't say anything. But she'll go to her room again. That means she's happy.\"",
+        "moved": "\"The crane can fly again.\" She smiles softly. \"Thank you for fixing it before I start my own family.\"",
+        "content": "\"It closes, it shines. Perfect. Now I can stop worrying about one thing at least.\"",
+        "so_so": "\"It's good... there's a small dark patch where the wing was. Maybe only I will see it.\"",
+        "disappointed": "She sees the plastic stickers. Her smile freezes for a second. \"Ah... they're very shiny.\" She closes the lid gently. \"It's okay. I'll ask Eomma what to do. Thank you.\""
+      }
+    },
+    {
+      "id": "najeon_02",
+      "object": "najeon",
+      "culture": "Korean",
+      "title": "Mrs. Choi and the desert letters",
+      "customer": {
+        "name": "Mrs. Choi",
+        "age": 70,
+        "about": "small and very upright, neat cardigan. Holds the box with the letters still inside and won't take them out.",
+        "look": { "hair": "short", "skin": "light" }
+      },
+      "wish": "fix the hinge so the lid closes again, and keep every worn scratch from fifty years of opening it.",
+      "story": [
+        "\"Good afternoon. I am sorry to trouble you. It is only a small thing.\"",
+        "\"In 1978 my husband went to work on construction sites in the desert, far away. Many Korean men did, back then. For the family. For the children's school.\"",
+        "\"He wrote to me every two weeks. Short letters. 'It is hot. The food is strange. I miss your doenjang jjigae.' Always about food. He was not a poet.\"",
+        "\"I kept every letter in this box. Every night after the children slept, I opened it and read one. The corner of the lid is worn from my thumb. Look.\"",
+        "\"He came home after four years, thin and dark from the sun. He never talked about it. But he used to touch this box when he passed it. Every time.\"",
+        "\"He passed away in spring. Now I open it every night again. Like 1978.\" She smiles a little. \"The hinge broke last week. Too much opening, maybe.\"",
+        "\"Please don't make it new. My thumb mark is in it. His too.\""
+      ],
+      "damages": [
+        {
+          "part": "The hinge",
+          "problem": "broken, the lid falls off when opened.",
+          "choices": [
+            {
+              "text": "Replace only the broken pin with a small spare part",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Glue the lid in place so it lifts off",
+              "tools": ["wood_glue"],
+              "points": 15
+            },
+            { "text": "Fit a new modern hinge", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The lid",
+          "problem": "worn and scratched, a thumb-shaped dull spot on the corner.",
+          "choices": [
+            {
+              "text": "Clean it gently with a soft brush and leave every scratch",
+              "tools": ["soft_brush"],
+              "points": 30
+            },
+            {
+              "text": "Polish only the scratches, not the worn corner",
+              "tools": ["polish"],
+              "points": 15
+            },
+            {
+              "text": "Polish it all until it shines like new",
+              "tools": ["polish"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The silk lining inside",
+          "problem": "faded and fraying at one edge.",
+          "choices": [
+            {
+              "text": "Stitch a small matching patch on the frayed edge only",
+              "tools": ["needle_thread", "patch_fabric"],
+              "points": 30
+            },
+            { "text": "Glue the fraying edge down", "tools": [], "points": 15 },
+            {
+              "text": "Replace the whole lining with new silk",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Hand the box back with the letters exactly in their old order, untouched",
+            "points": 10
+          },
+          { "text": "Tidy the letters into a neat stack", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She lifts the lid. It opens smoothly, then rests, the way it used to. Her thumb finds the worn corner. \"Yes. That's it. That's him.\" She bows deeply. \"Thank you for leaving it old.\"",
+        "moved": "\"Everything is still where it was. Even the dull spot. You are a careful person.\"",
+        "content": "\"It closes again. Good. Now I can sleep properly.\"",
+        "so_so": "\"It works... the corner feels smoother now. It's alright. My thumb will wear it down again.\"",
+        "disappointed": "She looks at the shining lid and the new silk. \"It's very beautiful.\" She is quiet. \"It looks like a box from a department store now.\" She closes it gently. \"Thank you. You meant well.\""
+      }
+    },
+    {
+      "id": "onggi_01",
+      "object": "onggi",
+      "culture": "Korean",
+      "title": "Ji-ho's first kimjang",
+      "customer": {
+        "name": "Ji-ho",
+        "age": 34,
+        "about": "bank worker in a padded jacket, lugging a big brown jar on a little trolley. Looks proud and terrified at the same time.",
+        "look": { "hair": "short", "skin": "light" }
+      },
+      "wish": "make the jar food-safe and sealed again, so his first kimjang works.",
+      "story": [
+        "\"Annyeonghaseyo! Sorry, it's heavy. My back is crying.\"",
+        "\"This is my eomma's kimchi jar. Every November our whole family made kimjang together. Two hundred cabbages. Everyone's hands red from the pepper.\"",
+        "\"I was the useless one. I just carried things and ate the fresh kimchi with pork. Every year Eomma said, 'Ji-ho-ya, watch and learn!' I never watched.\"",
+        "\"This spring my parents retired to Jeju. Before they left, Eomma gave me the jar and said, 'I'm retired from kimchi. Now it's your turn.'\"",
+        "\"She taped her recipe on the lid. Look, her handwriting. 'Not too much salt. Taste it. Taste it again.'\"",
+        "\"Last week I was cleaning it and it cracked. Kimjang is this Saturday. My wife and I are doing it alone for the first time, and Eomma will watch on video call.\"",
+        "\"If the kimchi is bad, she'll know. She'll know through the phone.\" He laughs, a little desperate. \"Please save me.\""
+      ],
+      "damages": [
+        {
+          "part": "The crack",
+          "problem": "a thin line down the side, it leaks.",
+          "choices": [
+            {
+              "text": "Seal it with food-safe ceramic glue",
+              "tools": ["ceramic_glue"],
+              "points": 30
+            },
+            {
+              "text": "Fill it with gold lacquer (pretty, but not safe for food)",
+              "tools": ["gold_lacquer"],
+              "points": 15
+            },
+            { "text": "Wrap the jar with tape", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The lid rim",
+          "problem": "chipped, so the lid doesn't sit tight.",
+          "choices": [
+            {
+              "text": "Fill the chip with food-safe sealant and smooth it",
+              "tools": ["food_safe_sealant"],
+              "points": 30
+            },
+            { "text": "Sand the chip smooth", "tools": [], "points": 15 },
+            {
+              "text": "Leave it, put a plate on top instead",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The inside",
+          "problem": "old smell and a dull, tired surface.",
+          "choices": [
+            {
+              "text": "Wash it with mild soap and dry it in the sun, the traditional way",
+              "tools": ["mild_soap"],
+              "points": 30
+            },
+            { "text": "Rinse it with water only", "tools": [], "points": 15 },
+            {
+              "text": "Coat the inside with varnish",
+              "tools": ["varnish"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tape Eomma's recipe note back on the lid, where it always was",
+            "points": 10
+          },
+          { "text": "Throw the old tape away", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He sees the recipe back on the lid and reads it out loud. \"Taste it. Taste it again.\" He laughs. \"Okay, Eomma. This year I'll watch and learn.\" He pushes the trolley out like he's going to war.",
+        "moved": "\"It feels like her jar again. Thank you. Now I just need to not ruin two hundred cabbages.\"",
+        "content": "\"No leaks! Okay, Saturday, we fight.\"",
+        "so_so": "\"The lid wobbles a little... I'll put something heavy on it. Eomma will notice, though. She notices everything.\"",
+        "disappointed": "He sees the varnish inside. \"Ah... can kimchi breathe in this?\" He scratches his head. \"Gwaenchanayo. I'll ask Eomma. She'll laugh at me. Thank you anyway.\""
+      }
+    },
+    {
+      "id": "onggi_02",
+      "object": "onggi",
+      "culture": "Korean",
+      "title": "Grandma Kang and the rooftop",
+      "customer": {
+        "name": "Grandma Kang",
+        "age": 77,
+        "about": "flowered vest, sun visor, pushing her jar in a shopping cart. Not here to be polite.",
+        "look": { "hair": "short", "skin": "light" }
+      },
+      "wish": "fix it, but keep its age. Fifty years of sun and rain is not dirt. The jar is moving with her.",
+      "story": [
+        "\"You! Are you the repair person? Good. Come, look at this.\"",
+        "\"Fifty years this jar lived on my rooftop. Jangdokdae. Every morning I opened the lid to give the doenjang sun. Every evening I closed it before the rain.\"",
+        "\"My husband carried it up the stairs when we got married. Huffing and puffing. He said, 'Why is your mother's jar heavier than you?'\"",
+        "\"My children grew up eating from this jar. My grandchildren too. Now they say, 'Halmeoni, you're too old to live alone, move into the apartment with us.'\"",
+        "\"Apartment! No rooftop. No sun. They said, 'Throw the old jar away, we'll buy you doenjang from the mart.'\" She slaps the cart. \"Mart doenjang! Ha!\"",
+        "\"Yesterday the movers knocked it. Chipped the edge. Broke the lid handle. I shouted at them so much they ran away.\"",
+        "She pats the jar, gently now. \"I'll go to the apartment. Fine. But this one comes with me. It knows me longer than they do.\""
+      ],
+      "damages": [
+        {
+          "part": "The rim",
+          "problem": "a chip on the edge from the movers.",
+          "choices": [
+            {
+              "text": "Fill the chip with ceramic glue, coloured to match",
+              "tools": ["ceramic_glue"],
+              "points": 30
+            },
+            { "text": "Sand the chip smooth", "tools": [], "points": 15 },
+            { "text": "Leave the sharp edge", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The lid knob",
+          "problem": "snapped off.",
+          "choices": [
+            {
+              "text": "Re-attach it and mark the line with a thin trace of gold lacquer",
+              "tools": ["ceramic_glue", "gold_lacquer"],
+              "points": 30
+            },
+            { "text": "Fit a new knob", "tools": [], "points": 15 },
+            { "text": "Give her a new lid", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The surface",
+          "problem": "weathered by fifty years of sun and rain.",
+          "choices": [
+            {
+              "text": "Brush off the dust only, leave the weathering",
+              "tools": ["soft_brush"],
+              "points": 30
+            },
+            {
+              "text": "Wash it all with mild soap",
+              "tools": ["mild_soap"],
+              "points": 15
+            },
+            { "text": "Glaze it shiny again", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Wrap it in a bojagi cloth and tie the knot on top, the way she wraps it",
+            "points": 10
+          },
+          { "text": "Put it back in the cart as it is", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She sees the thin gold line on the lid and squints at it. \"Hm.\" Then she laughs, loud. \"Gold! Fancy! Now it's a rich jar.\" She ties the bojagi knot tighter. \"Apartment, here we come. You will get the sunniest window.\"",
+        "moved": "She runs her hand over the weathered side. \"Still rough. Good. It earned every line, like my face.\"",
+        "content": "\"Not bad, not bad. It'll do.\" From her, that is very high praise.",
+        "so_so": "\"Hm. The lid looks new. It doesn't match. Well, I don't match anymore either.\"",
+        "disappointed": "She stares at the shiny glaze. \"What is this? It looks like it came from the mart!\" Then she sighs, softer. \"It's still my jar inside. Thank you. Next time, ask the old lady first.\""
+      }
+    },
+    {
+      "id": "gear_01",
+      "object": "gear",
+      "culture": "Thai",
+      "title": "Pim and the gear her father made",
+      "customer": {
+        "name": "Pim",
+        "age": 45,
+        "about": "civil engineer in Bangkok, still in her site boots. Talks fast, laughs a lot, goes quiet whenever she says \"Por\" (Dad).",
+        "look": { "hair": "bun", "skin": "medium" }
+      },
+      "wish": "clean off the rust, but keep the uneven teeth her father filed by hand, so she can give it to her daughter.",
+      "story": [
+        "\"Sawasdee ka! Sorry about the boots, I came straight from a building site.\"",
+        "\"In Thailand, engineering students wear a gear. I was the first girl from my village in Isan to study engineering. People laughed. 'A girl? Engineering? She'll cry and come home.'\"",
+        "\"My Por fixed motorbikes. He had no money for anything fancy. The night before I left for Bangkok, he cut this from an old bicycle part and filed it by hand. All night. I could hear him through the wall. Shhk, shhk, shhk.\"",
+        "\"He said, 'An engineer needs a gear. Now nobody can say you are not one.' Look, the teeth are not even. He was so proud of it anyway.\"",
+        "\"I wore it every day for four years. When the boys said I couldn't, I held it in my fist.\"",
+        "\"Por passed away last month. I found it in his drawer, all rusty. He kept it after I graduated. I didn't even know.\"",
+        "\"My daughter just got into engineering. Same university.\" She smiles and wipes her eyes with her wrist. \"Oi, sorry, sorry. I want her to wear her grandfather's gear.\""
+      ],
+      "damages": [
+        {
+          "part": "The rust",
+          "problem": "orange rust all over the metal.",
+          "choices": [
+            {
+              "text": "Rub it off slowly with rust oil and a soft brush",
+              "tools": ["rust_oil", "soft_brush"],
+              "points": 30
+            },
+            {
+              "text": "Sand it with fine sandpaper",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Soak it in strong acid", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The teeth",
+          "problem": "uneven, filed by hand in one night.",
+          "choices": [
+            {
+              "text": "Leave them exactly as he filed them",
+              "tools": [],
+              "points": 30
+            },
+            {
+              "text": "File them a little more even",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Grind them into perfect machine teeth",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The string",
+          "problem": "the red cotton string her mother braided, now frayed.",
+          "choices": [
+            {
+              "text": "Braid a new red string and knot a piece of the old one into it",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            {
+              "text": "Hang it on a new silver chain",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Leave the frayed string as it is",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Put it in a small box with a card that says \"An engineer needs a gear.\"",
+            "points": 10
+          },
+          { "text": "Put it in an envelope", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She reads the card and laughs out loud, then can't stop crying. \"That's exactly what he said. Exactly.\" She holds the gear up to the light. \"Shhk, shhk, shhk. I can still hear him.\"",
+        "moved": "She runs her thumb over the crooked teeth. \"Still crooked. Good. Perfect ones are everywhere. These are only his.\"",
+        "content": "\"Ah, no more rust! My daughter will look so cool. Khob khun ka.\"",
+        "so_so": "\"It's clean... but it feels a bit different in my hand. Mai pen rai, it's still from him.\"",
+        "disappointed": "She turns it over. The teeth are smooth and even now. \"Oh... it looks like a shop gear.\" She is quiet. \"It's okay. I'll tell her the story. The story is still his.\""
+      }
+    },
+    {
+      "id": "gear_02",
+      "object": "gear",
+      "culture": "Thai",
+      "title": "Kleun and the gear in his pocket",
+      "customer": {
+        "name": "Kleun",
+        "age": 22,
+        "about": "fourth-year engineering student. Tall, quiet, kinda shy. Bad with words - when it matters he says too little or nothing, and just lets the misunderstanding sit there. His eyes give everything away though. Very protective of people he cares about. Can't draw at all. Close to his mom, who runs a small resort by the sea.",
+        "look": { "hair": "short", "skin": "medium" }
+      },
+      "wish": "make the gear shine like new, so he can give it to Dao, his best friend from high school, the one he stopped texting for three years. He will never say this out loud.",
+      "story": [
+        "He stands at the counter for a while before he speaks. \"...Sawasdee krub.\" He puts a gear necklace down. \"Can you fix this?\"",
+        "\"Engineering gear.\" You ask who it's for. He opens his mouth, then closes it. \"...Someone.\"",
+        "When he takes out his phone, a folded paper falls out of the case: a pencil drawing of him, soft from being opened too many times. He picks it up quickly. \"I can't draw. He can.\"",
+        "\"Dao. From high school.\" He chooses every word slowly. \"He did my art homework. Every assignment, twice. One for him, one for me. I didn't even know.\" Something soft crosses his face. \"Then one day he wrote his own name on mine by mistake.\"",
+        "\"After that we were best friends. Then he moved to Germany.\" He looks down. \"I didn't text back. I didn't know what to say, so I said nothing. For three years.\"",
+        "\"He's back now. Same dorm. He's nice to everyone. Everyone.\" His jaw tightens a little. He doesn't say anything else about that.",
+        "\"Last Loi Krathong it rained, so I held my umbrella over him. He still has it.\" He turns the gear over in his fingers. \"This has been in my pocket for a year. I want it to look right. When I give it to him.\" The tips of his ears go red."
+      ],
+      "linked": {
+        "if_mended": "umbrella_02",
+        "extra_line": "\"...Blue umbrella. Small burn.\" He looks at you, then away. \"Never mind.\""
+      },
+      "damages": [
+        {
+          "part": "The metal",
+          "problem": "dark and tarnished from a year in his pocket.",
+          "choices": [
+            {
+              "text": "Polish it slowly until it shines like new",
+              "tools": ["polish"],
+              "points": 30
+            },
+            { "text": "Give it a quick wipe", "tools": [], "points": 15 },
+            { "text": "Leave the tarnish", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The chain",
+          "problem": "kinked and twisted.",
+          "choices": [
+            {
+              "text": "Straighten each link carefully with tweezers",
+              "tools": ["tweezers"],
+              "points": 30
+            },
+            {
+              "text": "Cut out the kink and make the chain a little shorter",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Leave it twisted", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The clasp",
+          "problem": "loose, it opens by itself.",
+          "choices": [
+            {
+              "text": "Fit a new clasp from the spare parts",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Squeeze the old clasp tighter with tweezers",
+              "tools": ["tweezers"],
+              "points": 15
+            },
+            {
+              "text": "Tie the ends together with thread",
+              "tools": ["needle_thread"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Put it in a small box with a folded paper star inside",
+            "points": 10
+          },
+          { "text": "Hand it back in his hand, no box", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He opens the box and sees the paper star. He looks at it for a long time, and for once his face says everything his words never do. \"...Khob khun krub.\" He holds the box with both hands. At the door, very quietly: \"Same river. Next week. I'll try to use my words.\"",
+        "moved": "He holds it up to the light. He doesn't say anything, but his eyes do. Then a small nod. \"It looks right.\"",
+        "content": "\"Okay. Good. Khob khun krub.\" A short nod. From Kleun, that's a lot.",
+        "so_so": "\"The chain's shorter.\" He frowns, thinks about saying something, and doesn't. \"...It's fine.\"",
+        "disappointed": "The clasp is tied with thread. He looks at it for a long time. \"Mai pen rai.\" He puts it back in the same pocket. Probably for another year."
+      }
+    },
+    {
+      "id": "umbrella_02",
+      "object": "umbrella",
+      "culture": "Thai",
+      "title": "Dao and the umbrella he never gave back",
+      "customer": {
+        "name": "Dao",
+        "age": 21,
+        "about": "third-year fine arts student. Cheerful, easygoing, friendly to basically everyone. Very polite, always thinking about other people's feelings before his own. Laughs things off so nobody worries, but deep down he's scared of being left behind again.",
+        "look": { "hair": "short", "skin": "medium" }
+      },
+      "wish": "fix the umbrella so he can finally give it back, but keep the little burn, because that was the night things changed.",
+      "story": [
+        "\"Sawasdee krub. Sorry, is it okay if I put this here?\" He opens a blue paper umbrella carefully. One panel is torn, one rib is bent, and there's a small brown burn near the edge.",
+        "\"It's not mine. It's from a resort by the sea. His mom's resort.\" He fixes his hair. \"Someone I know. From high school. We're not close or anything.\"",
+        "\"Last Loi Krathong it was pouring. I was by the river trying to light my lantern, and it wouldn't light. Then the rain stopped falling on me. He was standing there holding this, looking at me like he wanted to say something.\" A small smile. \"He always looks like that. He never says it.\"",
+        "\"My lantern finally lit when it touched his umbrella. So I burned it.\" He covers his face. \"On the first night. Of course I did.\"",
+        "He's quiet for a second. \"...Okay, we were best friends. In high school we did everything together. On my last day before I moved to Germany, I gave him a drawing. Of him. I thought we'd stay in touch.\" He laughs, a little too fast. \"He didn't reply for three years. It's fine! That was a long time ago.\"",
+        "\"His name is Kleun. It means wave.\" He goes quieter. \"In high school I drew a tiny wave in the corner of every drawing. I didn't even notice I was doing it.\" He points inside the umbrella. A small painted wave, right where the tear is.",
+        "\"I keep saying I'll give it back. But then I won't have a reason to knock on his door anymore.\" He touches the burn. \"Loi Krathong is next week. I want to give it back looking nice. And then... I'll see.\""
+      ],
+      "linked": {
+        "if_mended": "gear_02",
+        "extra_line": "\"Um. Did a tall guy come in here? Doesn't talk much, but he notices everything—\" He stops. \"Never mind. I was just asking. Normally.\""
+      },
+      "damages": [
+        {
+          "part": "The torn panel",
+          "problem": "a long tear right through Dao's little painted wave.",
+          "choices": [
+            {
+              "text": "Patch it from inside with mulberry paper and rice paste, so his wave still shows",
+              "tools": ["mulberry_paper", "rice_paste"],
+              "points": 30
+            },
+            {
+              "text": "Glue a piece of patch fabric over it",
+              "tools": ["patch_fabric"],
+              "points": 15
+            },
+            { "text": "Leave the tear", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The lantern burn",
+          "problem": "a small brown mark near the edge.",
+          "choices": [
+            {
+              "text": "Leave the burn, and seal its edges with varnish so it won't spread",
+              "tools": ["varnish"],
+              "points": 30
+            },
+            {
+              "text": "Paint over it so nobody can see it",
+              "tools": ["paints_brush"],
+              "points": 15
+            },
+            {
+              "text": "Cut out the burnt part and put in a new panel",
+              "tools": ["mulberry_paper"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The bamboo rib",
+          "problem": "bent, so one side droops.",
+          "choices": [
+            {
+              "text": "Straighten it and fix the crack with wood glue",
+              "tools": ["wood_glue"],
+              "points": 30
+            },
+            {
+              "text": "Tie it to the next rib with thread",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            { "text": "Leave it bent", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Fold a small paper wave and tuck it between the ribs",
+            "points": 10
+          },
+          { "text": "Close it and hand it back", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He opens it and the paper wave drops into his hand. He looks at it for a long time. Then he laughs softly. \"Okay. Next week, at the river, I give it back. And this time I won't let him go quiet again.\"",
+        "moved": "He finds his painted wave, still there behind the patch, and the burn, still there too. \"You kept both,\" he says softly. \"Those are the best parts.\"",
+        "content": "\"It looks so nice. He'll probably just say 'hm'.\" He smiles. \"With him, that's a good 'hm'.\"",
+        "so_so": "\"The burn is gone...\" He tilts his head. \"It's pretty. It's just a normal umbrella now. Mai pen rai, I still remember where it was.\"",
+        "disappointed": "The rib still droops. He holds it up anyway. \"It's fine. I'm fine.\" He says it the way people do when they aren't. He leaves a little quieter than he came in."
+      }
+    },
+    {
+      "id": "guitar_01",
+      "object": "guitar",
+      "culture": "Thai",
+      "title": "Pond and the song for Bas",
+      "customer": {
+        "name": "Pond",
+        "age": 21,
+        "about": "third-year business student. Big smile, always a little late, makes fun of himself before anyone else can.",
+        "look": { "hair": "short", "skin": "medium" }
+      },
+      "wish": "make the guitar sound perfect, like new, so he can finally finish one thing he started.",
+      "story": [
+        "He comes in slightly out of breath, holding a guitar with both arms like a sleeping baby. \"Sawasdee krub. Please tell me you can save her. I named her. Don't ask what.\"",
+        "\"So. My best friend Bas is going to Osaka for a year. Exchange program. The farewell party is Saturday.\"",
+        "\"Bas and I have been together since first-year camp. We sang one song so badly at the campfire that the seniors made us sing it again as a punishment. Now it's our song.\"",
+        "\"So I thought, I'll learn it on guitar. Surprise him. I bought her at the weekend market. Three months of practice. My fingers are destroyed.\" He shows you. \"Look. Look at these. I suffered.\"",
+        "\"Then last night I tried the cool thing where you swing the guitar onto your back.\" A pause. \"The cool thing did not work.\"",
+        "He laughs, then stops. \"Bas always says I give up on everything. Gym, Japanese class, waking up early. He's right, honestly.\"",
+        "\"But not this one. I want to play it from start to end, no mistakes, and see his face. Just once, I want to finish something for him.\""
+      ],
+      "damages": [
+        {
+          "part": "The body",
+          "problem": "a crack along the side from the fall.",
+          "choices": [
+            {
+              "text": "Fill the crack with wood glue and hold it closed until it sets",
+              "tools": ["wood_glue"],
+              "points": 30
+            },
+            {
+              "text": "Brush varnish over the crack so it looks smooth",
+              "tools": ["varnish"],
+              "points": 15
+            },
+            { "text": "Leave the crack", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The strings",
+          "problem": "old and rusty, they buzz and hurt his fingers.",
+          "choices": [
+            {
+              "text": "Put on a fresh set of strings from the spare parts",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Clean the old strings with rust oil",
+              "tools": ["rust_oil"],
+              "points": 15
+            },
+            { "text": "Leave the old strings", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The tuning peg",
+          "problem": "loose, so one string keeps going out of tune.",
+          "choices": [
+            {
+              "text": "Tighten the peg with the tiny screwdriver",
+              "tools": ["tiny_screwdriver"],
+              "points": 30
+            },
+            {
+              "text": "Wrap the peg with thread so it grips",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            { "text": "Leave it loose", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tune it, and tape a card inside the case with the chords of their song written big",
+            "points": 10
+          },
+          { "text": "Hand it back without tuning", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He plays the first chord and his eyes go wide. \"Wait. Was that me? That sounded like a real person.\" Then he finds the chord card in the case and laughs out loud. \"You wrote them BIG. You understand me too well.\" At the door he turns around, guitar on his back, carefully this time. \"Saturday I play it start to end. And when he comes back next year, I play it again. Better.\"",
+        "moved": "He plays a few lines softly, mouthing the words. \"He's going to make fun of me so much,\" he says, smiling. \"I can't wait.\"",
+        "content": "\"She sounds good! Okay, not like a concert. But good. Bas won't know the difference. Probably.\" He gives you a thumbs up. \"Khob khun krub!\"",
+        "so_so": "One string slides out of tune while he plays. He tightens it, plays, it slides again. \"Okay... I'll just tune it before every song. Between songs. During songs.\" He laughs. \"It's fine. I'm used to fixing things halfway.\"",
+        "disappointed": "He strums and it buzzes like an angry bee. He winces. \"...She sounds like a cat.\" A long pause. Then he shrugs and smiles anyway. \"Mai pen rai. Bas likes cats. And he'll laugh. That's something.\""
+      }
+    },
+    {
+      "id": "guitar_02",
+      "object": "guitar",
+      "culture": "Thai",
+      "title": "Praew and the fourth chord",
+      "customer": {
+        "name": "Praew",
+        "age": 26,
+        "about": "works at an ad agency in Bangkok. Neat, calm, soft-spoken. Holds the guitar case with the zip facing her, like she's protecting it.",
+        "look": { "hair": "long", "skin": "medium" }
+      },
+      "wish": "make it playable again, but keep every sticker and every scratch, because they are his.",
+      "story": [
+        "\"Sawasdee ka.\" She opens the case slowly. The guitar is covered in old stickers: a band logo, a cartoon cat, a sticker from a beach in Hua Hin. One string is missing.",
+        "\"It was my brother's. P'Tee. He played in a small band in university. Very loud. Very bad.\" She smiles. \"He was so proud of it.\"",
+        "\"When I was fourteen, he taught me three chords. He said, 'Learn these first. When you can play them without looking, I'll teach you the fourth one. Then you can play any song.'\"",
+        "\"I practiced every night. I was almost ready.\" She looks down at the strings. \"Then he got sick. It was fast. He passed three years ago.\"",
+        "\"After that I couldn't open the case. It stayed under my bed. Last month I moved to a new room, and I found it again.\"",
+        "She runs a finger over the scratches near the sound hole. \"These are from his pick. He always played too hard. Please don't make it look new. I want it to look like him.\"",
+        "\"I still only know three chords.\" A small laugh. \"I think it's time I learned the fourth one. Even if he can't teach me.\""
+      ],
+      "damages": [
+        {
+          "part": "The missing string",
+          "problem": "one string snapped and was never replaced.",
+          "choices": [
+            {
+              "text": "Fit a new string from the spare parts",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Tie the two broken ends of the old string together",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Leave it with five strings", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The stickers",
+          "problem": "old and peeling at the edges.",
+          "choices": [
+            {
+              "text": "Press each one back down with a little rice paste",
+              "tools": ["rice_paste"],
+              "points": 30
+            },
+            {
+              "text": "Brush varnish over all of them to hold them",
+              "tools": ["varnish"],
+              "points": 15
+            },
+            {
+              "text": "Peel them off and clean the wood",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The bridge",
+          "problem": "lifting a little, pulled up by the strings.",
+          "choices": [
+            {
+              "text": "Glue it back with wood glue and hold it under the flat press",
+              "tools": ["wood_glue", "flat_press"],
+              "points": 30
+            },
+            {
+              "text": "Tighten the strings less so it pulls less",
+              "tools": [],
+              "points": 15
+            },
+            { "text": "Leave it lifting", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "intro": "While restringing, you find a folded paper tucked inside the body.",
+        "choices": [
+          { "text": "Give her the folded paper", "points": 10 },
+          { "text": "Put it back where you found it", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She unfolds the paper. In messy handwriting: *\"Praew's 4th chord: G. Easy. You're ready. P'Tee.\"* Under it, a little drawing of four fingers. She reads it three times. \"He hid it in here. He knew I'd find it one day.\" She puts her fingers where the drawing says, and plays all four chords, slowly. \"...Any song now.\"",
+        "moved": "She holds the guitar and looks at the stickers, all still there. \"It still looks like his,\" she says quietly. \"Khob khun ka. Really.\"",
+        "content": "She plays her three chords. They sound clear. \"It sounds nice again. I'll find someone to teach me the fourth one.\" A soft smile. \"He'd say I'm being slow.\"",
+        "so_so": "She touches the shiny varnish over the stickers. \"It's okay. They won't fall off now.\" A pause. \"They feel different, though. Like they're behind glass.\"",
+        "disappointed": "The wood is clean. The stickers are gone. She looks at it for a long time. \"It's a nice guitar,\" she says, very politely. \"It's just not his anymore.\" She closes the case gently. \"Mai pen rai ka. I still have the scratches.\""
+      }
+    },
+    {
+      "id": "umbrella_01",
+      "object": "umbrella",
+      "culture": "Thai",
+      "title": "Yai Boonmee and her first umbrella",
+      "customer": {
+        "name": "Yai Boonmee",
+        "age": 74,
+        "about": "from Bo Sang village near Chiang Mai, where people have painted umbrellas for generations. Small, slow, smiles with her whole face. Calls everyone \"luk\" (child).",
+        "look": { "hair": "bun", "skin": "medium" }
+      },
+      "wish": "make the umbrella whole again, and leave something for her granddaughter Ploy to paint.",
+      "story": [
+        "\"Sawasdee ja, luk.\" She leans on the counter and rests a faded umbrella in front of you. The paint is soft pink flowers, the paper is torn in two places, and a few ribs are loose.",
+        "\"I painted this when I was sixteen. My mother taught me. Every girl in Bo Sang learned with her mother.\"",
+        "She points to one flower near the handle. It's a little crooked. \"This one is my first flower. My mother said, 'It's ugly, keep it.'\" She laughs. \"So I kept it. Fifty-eight years.\"",
+        "\"I painted thousands after that. For tourists, for weddings, for the festival. But this one is mine.\"",
+        "She holds up her hands. They shake a little. \"Now my hands do this. I can hold the brush, but the brush doesn't listen anymore.\"",
+        "\"My granddaughter Ploy is sixteen now. Same age as me. She lives in Bangkok, always on her phone. But last month she asked me, 'Yai, can you teach me to paint?'\" Her eyes shine. \"Nobody asked me that for a long time.\"",
+        "\"Two parts can't be saved. They'll need new paper. Leave them for her, luk. Let her first flower be on my umbrella.\""
+      ],
+      "damages": [
+        {
+          "part": "The torn paper",
+          "problem": "two panels torn too badly to keep.",
+          "choices": [
+            {
+              "text": "Replace them with fresh mulberry paper and rice paste, the Bo Sang way",
+              "tools": ["mulberry_paper", "rice_paste"],
+              "points": 30
+            },
+            {
+              "text": "Glue patch fabric over the tears",
+              "tools": ["patch_fabric"],
+              "points": 15
+            },
+            { "text": "Leave the tears", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The ribs",
+          "problem": "loose bamboo ribs, so the umbrella won't open evenly.",
+          "choices": [
+            {
+              "text": "Fix each rib with wood glue and tie it tight with thread",
+              "tools": ["wood_glue", "needle_thread"],
+              "points": 30
+            },
+            {
+              "text": "Tie them with thread only",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            { "text": "Leave them loose", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The new panels",
+          "problem": "fresh white paper, still empty.",
+          "choices": [
+            {
+              "text": "Leave them blank, and wrap a set of paints and a fine brush for Ploy",
+              "tools": ["paints_brush"],
+              "points": 30
+            },
+            {
+              "text": "Copy Yai's flowers onto them yourself",
+              "tools": ["paints_brush"],
+              "points": 15
+            },
+            {
+              "text": "Paint them a plain solid colour",
+              "tools": ["paints_brush"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Step outside and open it for her in the sunlight",
+            "points": 10
+          },
+          { "text": "Fold it and hand it back", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "You open it outside. The sun shines through the paper and the old pink flowers glow. Two white panels wait, clean and empty, next to her crooked first flower. Yai Boonmee holds the paint set to her chest. \"Her first flower next to my first flower.\" She pats your hand. \"Luk, you understand old people very well. Come to Bo Sang one day. I'll make you khao soi.\"",
+        "moved": "She opens and closes it, slowly, twice. \"It opens like it's young again.\" She smiles. \"Same as me, in the morning, before my knees wake up.\"",
+        "content": "\"Good, good. It stands up straight now.\" She nods. \"Ploy will like it. Khob jai, luk.\"",
+        "so_so": "She looks at the new flowers. \"Very pretty, luk. You paint nicely.\" A small pause. \"I wanted Ploy to make the first mark there. But mai pen rai. She can paint the next one.\"",
+        "disappointed": "It won't open evenly and one tear is still there. She holds it carefully anyway. \"It's old, like me. Old things are tired.\" She smiles kindly so you won't feel bad. \"Mai pen rai, luk. I'll show Ploy anyway. The flowers are still there.\""
+      }
+    },
+    {
+      "id": "watch_02",
+      "object": "watch",
+      "culture": "English",
+      "title": "Eleanor and ten thousand pulses",
+      "customer": {
+        "name": "Eleanor",
+        "age": 68,
+        "about": "retired nurse from Manchester, over visiting her son in Seoul. Sensible shoes, sharp eyes, a voice used to calming people down.",
+        "look": { "hair": "short", "skin": "fair" }
+      },
+      "wish": "make it tick again, and keep every scratch and the old safety pin on the chain.",
+      "story": [
+        "\"Hello, love. Don't mind me, I'm only here because my son says I talk to this watch too much.\"",
+        "\"I bought it with my first wage packet in 1979. Seventeen pounds. My mum said I was mad.\"",
+        "\"Forty years of night shifts, pinned to my uniform with this safety pin. I took every pulse with it. Ten thousand, at least. Probably more.\"",
+        "\"These scratches? That one's from a bed rail on the children's ward. That one's from a very cross gentleman in 1994. Every one's a night I got through.\"",
+        "\"When it ticked, I knew I was still on my feet. Silly, isn't it?\"",
+        "\"It stopped on my last shift. Twenty past four in the morning. I thought, well, fair enough. You're tired too.\"",
+        "\"But the house is so quiet now. I miss the ticking.\" She clears her throat. \"Anyway. Can you do anything with it, or shall I stop being sentimental?\""
+      ],
+      "damages": [
+        {
+          "part": "The movement",
+          "problem": "old oil has dried, nothing moves.",
+          "choices": [
+            {
+              "text": "Clean the movement and oil it fresh",
+              "tools": ["rust_oil"],
+              "points": 30
+            },
+            {
+              "text": "Add new oil without cleaning",
+              "tools": ["rust_oil"],
+              "points": 15
+            },
+            {
+              "text": "Replace it with a new battery movement",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The case and glass",
+          "problem": "covered in forty years of scratches.",
+          "choices": [
+            {
+              "text": "Clean it, leave every scratch",
+              "tools": ["soft_brush"],
+              "points": 30
+            },
+            {
+              "text": "Replace only the glass, keep the case as it is",
+              "tools": ["spare_parts"],
+              "points": 15
+            },
+            {
+              "text": "Buff out all the scratches until it looks new",
+              "tools": ["polish"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The chain",
+          "problem": "worn thin, with her old safety pin hooked on the end.",
+          "choices": [
+            {
+              "text": "Clean the chain and keep her safety pin on it",
+              "tools": [],
+              "points": 30
+            },
+            {
+              "text": "Fit a new clasp but keep the chain",
+              "tools": ["spare_parts"],
+              "points": 15
+            },
+            {
+              "text": "Replace it with a new chain",
+              "tools": ["spare_parts"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Hold it to her ear so she hears it tick before she sees it",
+            "points": 10
+          },
+          { "text": "Set the time and put it in a box", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She hears the tick and goes very still. \"Oh. Oh, there you are.\" She pins it to her cardigan out of habit, then laughs at herself. \"Back on shift, then.\"",
+        "moved": "She counts the scratches with her finger, one by one. \"All still here. Good. I'd hate to forget any of them.\"",
+        "content": "\"Ticking again. Lovely. That'll keep me company.\"",
+        "so_so": "\"It works. Doesn't feel quite like mine, mind you. I'll get used to it.\"",
+        "disappointed": "\"Goodness, it's shiny.\" She looks at it for a while. \"Like it never went to work a day in its life. Well. Thank you, love. It was kind of you to try.\""
+      }
+    },
+    {
+      "id": "quilt_02",
+      "object": "quilt",
+      "culture": "English",
+      "title": "Grace and the missing square",
+      "customer": {
+        "name": "Grace",
+        "age": 40,
+        "about": "primary school teacher. Still has her toddler's hair clip stuck on her jumper. The quilt is folded into a supermarket bag for life.",
+        "look": { "hair": "bun", "skin": "fair" }
+      },
+      "wish": "patch her torn square with a square from her own daughter's baby clothes, so the quilt carries on to the next generation.",
+      "story": [
+        "\"Hiya. Sorry, I know it's in a shopping bag. Very glamorous.\"",
+        "\"My mum made this when we were small. Four of us, so four columns. Every square is cut from our baby clothes. She stitched our initials in the corners.\"",
+        "\"That's my brother's football pyjamas. That's my sister's horrible orange dungarees. And that one was mine, my first sleepsuit. Little yellow ducks.\"",
+        "\"Whenever one of us was poorly, Mum would tuck us in under it on the sofa with toast and Ribena. Like a rule.\"",
+        "\"She passed in March. That week I slept under it every night. I think I pulled on it too much. My duck square just... gave up.\"",
+        "She takes a tiny folded vest out of her pocket. \"This was Maisie's. My daughter. She's two. I thought, maybe, if her square goes where mine was...\"",
+        "\"Is that silly? Mum would've thought of it herself. She'd have done it in an evening.\""
+      ],
+      "damages": [
+        {
+          "part": "The duck square",
+          "problem": "worn through and torn.",
+          "choices": [
+            {
+              "text": "Sew in a new square cut from Maisie's vest",
+              "tools": ["patch_fabric", "needle_thread"],
+              "points": 30
+            },
+            {
+              "text": "Patch it with a plain yellow fabric",
+              "tools": ["patch_fabric"],
+              "points": 15
+            },
+            {
+              "text": "Remove the square and sew the gap closed",
+              "tools": ["needle_thread"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The seams",
+          "problem": "loose around the torn square.",
+          "choices": [
+            {
+              "text": "Hand-stitch them with small, even stitches",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            {
+              "text": "Run them through a sewing machine",
+              "tools": ["needle_thread"],
+              "points": 15
+            },
+            { "text": "Stick them with fabric glue", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The edge",
+          "problem": "faded and a bit grubby.",
+          "choices": [
+            {
+              "text": "Wash it gently with mild soap",
+              "tools": ["mild_soap"],
+              "points": 30
+            },
+            { "text": "Send it to the dry cleaner", "tools": [], "points": 15 },
+            {
+              "text": "Dye the edge to make it bright again",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Stitch a tiny \"M\" in the corner of the new square, like Mum did",
+            "points": 10
+          },
+          { "text": "Fold it back into the bag", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She finds the tiny M and puts her hand over her mouth. \"Oh, you didn't. Mum always did the initials.\" She laughs and cries at once. \"Right. Maisie's getting tucked in under this tonight. Toast and Ribena. It's the rule.\"",
+        "moved": "\"Her vest, right where my ducks were. It looks like it was always meant to go there.\"",
+        "content": "\"All mended. Brilliant. Thank you, love.\"",
+        "so_so": "\"It's fixed... the yellow's not quite the same yellow. I'll get used to it.\"",
+        "disappointed": "She sees the gap sewn closed. \"Oh. There's just... three and a bit columns now.\" She folds it slowly. \"No, it's fine. It's fine. Thank you for trying.\""
+      }
+    },
+    {
+      "id": "musicbox_02",
+      "object": "musicbox",
+      "culture": "English",
+      "title": "Arthur and Margaret's off-key hum",
+      "customer": {
+        "name": "Arthur",
+        "age": 78,
+        "about": "retired postman, widower. Sets the music box down very gently, like it's asleep.",
+        "look": { "hair": "short", "skin": "fair" }
+      },
+      "wish": "keep the crack. \"It's earned it.\" He just wants it to play again.",
+      "story": [
+        "\"Afternoon! Don't get up, don't get up. I'm Arthur. Seventy-eight, still handsome, terrible knees.\"",
+        "\"Now, this. I bought this for my wife Margaret in 1972. Seaside trip. Cost me a whole week's wages, and she called me an idiot for it. Then she kept it by the bed for fifty-two years. So who's the idiot now, eh?\"",
+        "\"Every night she wound it up and hummed along. 'Greensleeves'. Worst hummer in England. Honestly, the neighbour's cat used to leave the garden.\" He laughs. \"I'd pay a fortune to hear her murder that song one more time.\"",
+        "\"She went in October. Night after the funeral, I thought, right, I'll wind it for her. Hands were shaking like a leaf. Down it went. Smash. She'd have laughed at me. 'Butterfingers.'\"",
+        "\"My daughter wants to buy me a shiny new one. Bless her. I told her, 'A new one never had your mother humming at it badly.'\"",
+        "\"And don't you go hiding that crack, either. I've got a few cracks myself these days. We match.\"",
+        "He pats the box, then goes quiet for a second. \"Just make it sing, love. That's all. Just make it sing.\""
+      ],
+      "damages": [
+        {
+          "part": "The lid",
+          "problem": "a long crack where it hit the floor.",
+          "choices": [
+            {
+              "text": "Fill the crack with gold lacquer",
+              "tools": ["gold_lacquer"],
+              "points": 30
+            },
+            {
+              "text": "Glue it so the crack is nearly invisible",
+              "tools": ["wood_glue"],
+              "points": 15
+            },
+            { "text": "Fit a brand new lid", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The key",
+          "problem": "bent from the fall.",
+          "choices": [
+            {
+              "text": "Straighten the old key gently with tweezers",
+              "tools": ["tweezers"],
+              "points": 30
+            },
+            { "text": "File and reshape it", "tools": [], "points": 15 },
+            {
+              "text": "Make a new shiny key",
+              "tools": ["spare_parts"],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The mechanism",
+          "problem": "a small gear knocked loose, it won't turn.",
+          "choices": [
+            {
+              "text": "Set the gear back with a tiny screwdriver and a drop of oil",
+              "tools": ["tiny_screwdriver", "rust_oil"],
+              "points": 30
+            },
+            { "text": "Tap the box until it moves", "tools": [], "points": 15 },
+            {
+              "text": "Replace the whole mechanism",
+              "tools": ["spare_parts"],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          { "text": "Let him wind it himself", "points": 10 },
+          { "text": "Wind it for him before he gets back", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He winds it. 'Greensleeves' plays. After a few notes Arthur starts humming along, badly, on purpose. \"There you go, Mags. Still terrible.\" He runs a finger along the gold line. \"Both of us cracked now. Suits us.\"",
+        "moved": "\"Ha! You kept the crack. Good lad. Or lass. Good someone.\" He wipes his eye and blames the dust.",
+        "content": "\"Plays better than she ever hummed it. Don't tell her I said that.\"",
+        "so_so": "\"It plays. Key feels a bit new and posh. Never mind. I'm getting used to a lot of new things lately.\"",
+        "disappointed": "\"Well. It's very smart.\" He turns the new lid over in his hands. \"Looks like it's never been anywhere.\" He nods slowly. \"She'd have said it looks too fancy for us.\" He tries a grin. \"Still. Kind of you to try.\""
+      }
+    },
+    {
+      "id": "watch_01",
+      "object": "watch",
+      "culture": "English",
+      "title": "Daniel and the Christmas watch",
+      "customer": {
+        "name": "Daniel",
+        "age": 29,
+        "about": "software tester, with the dark circles of a brand new parent. Phone wallpaper is a tiny red baby.",
+        "look": { "hair": "short", "skin": "fair" }
+      },
+      "wish": "make it like new and ticking, a fresh start, to give to his son one day.",
+      "story": [
+        "\"Hi. Sorry, I've slept about four hours this week. My son was born on Tuesday.\" He shows you the phone. \"That's him. Leo.\"",
+        "\"This was from my dad. He worked on the oil rigs in the North Sea. Three weeks away, three weeks home. Mostly away, it felt like.\"",
+        "\"When I was eight, he missed Christmas. Again. He posted this instead. A pocket watch. To an eight-year-old.\" He almost laughs. \"I threw it in a drawer and didn't speak to him for a week.\"",
+        "\"It's been in that drawer twenty-one years. Stopped. Glass cracked when I chucked it.\"",
+        "\"On Tuesday, Dad drove four hours to the hospital. He held Leo and cried. I've never seen him cry. Not once.\"",
+        "\"He said, 'I missed so much of you. I'm not missing him.'\"",
+        "Daniel turns the watch over. \"So I want to fix it. Properly. Like new. Not the old story. A new one. For Leo, from both of us.\""
+      ],
+      "damages": [
+        {
+          "part": "The movement",
+          "problem": "stopped for twenty-one years.",
+          "choices": [
+            {
+              "text": "Replace the worn parts with new spare parts",
+              "tools": ["spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Add a drop of oil and hope",
+              "tools": ["rust_oil"],
+              "points": 15
+            },
+            {
+              "text": "Leave it, it's for show anyway",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The glass",
+          "problem": "cracked across the face.",
+          "choices": [
+            {
+              "text": "Fit new glass with a tiny screwdriver",
+              "tools": ["tiny_screwdriver", "spare_parts"],
+              "points": 30
+            },
+            {
+              "text": "Polish the scratches around the crack",
+              "tools": ["polish"],
+              "points": 15
+            },
+            {
+              "text": "Put clear tape over the crack",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The case",
+          "problem": "dark and tarnished.",
+          "choices": [
+            {
+              "text": "Polish it until it shines",
+              "tools": ["polish"],
+              "points": 30
+            },
+            { "text": "Wipe it with a cloth", "tools": [], "points": 15 },
+            { "text": "Leave the tarnish", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Set the hands to the time Leo was born, 4:17, and then start it ticking",
+            "points": 10
+          },
+          { "text": "Set it to the current time", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He sees the time on the face. \"4:17.\" He looks up. \"That's when he was born. How did you...?\" He holds it to his ear, then laughs, wet-eyed. \"Okay. I'm going to show Dad first. Then it's Leo's.\"",
+        "moved": "\"It looks brand new. Like it never sat in a drawer. That's exactly what I wanted.\"",
+        "content": "\"Ticking. Brilliant. Cheers, honestly.\"",
+        "so_so": "\"It works, but it's still a bit dull. Maybe that's fine. We're all a bit dull this week.\"",
+        "disappointed": "The tape is still over the glass, and it doesn't tick. He tries to smile. \"Right. Maybe this one stays in the drawer, then.\" He pockets it anyway. \"Thanks for having a look.\""
+      }
+    },
+    {
+      "id": "teddy_01",
+      "object": "teddy",
+      "culture": "English",
+      "title": "Ollie and Captain",
+      "customer": {
+        "name": "Ollie",
+        "age": 26,
+        "about": "barista in a beanie. Carrying a very old teddy bear under his arm with zero embarrassment. Well, a little embarrassment.",
+        "look": { "hair": "beanie", "skin": "fair" }
+      },
+      "wish": "fix Captain up, but keep the odd button eye his mum sewed on.",
+      "story": [
+        "\"Right, before you judge me. This is Captain. He's been through a lot.\"",
+        "\"When I was five I had chickenpox, really bad. Couldn't sleep, itchy, crying all night. Captain's eye fell off and that was the final straw. I lost it completely.\"",
+        "\"Mum sat up at two in the morning and sewed a coat button on instead. Big, brown, totally the wrong size. She said, 'Now he's a pirate captain. Pirates don't cry.'\"",
+        "\"That's literally how he got his name. I didn't cry for the rest of the night. Pirates don't cry.\"",
+        "\"I'm moving in with my partner, Sam, next week. Sam said Captain can come, but he's not allowed in the bed. We're negotiating. It's going well. For Captain.\"",
+        "\"While packing, his arm split open and some of his stuffing fell out. He looks like he's been in a war.\"",
+        "He holds Captain up so they're face to face. \"I can't take him to a new home looking like this. He's got standards.\""
+      ],
+      "damages": [
+        {
+          "part": "The arm",
+          "problem": "the seam split open.",
+          "choices": [
+            {
+              "text": "Hand-stitch the seam closed",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            { "text": "Stick it with fabric glue", "tools": [], "points": 15 },
+            { "text": "Pin it with a safety pin", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The stuffing",
+          "problem": "flat and lumpy.",
+          "choices": [
+            {
+              "text": "Add soft new stuffing, a little at a time",
+              "tools": ["stuffing"],
+              "points": 30
+            },
+            {
+              "text": "Replace all the old stuffing",
+              "tools": ["stuffing"],
+              "points": 15
+            },
+            { "text": "Leave him flat", "tools": [], "points": 0 }
+          ]
+        },
+        {
+          "part": "The button eye",
+          "problem": "hanging by one thread.",
+          "choices": [
+            {
+              "text": "Sew the same brown button back on, tight",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            { "text": "Glue the button on", "tools": [], "points": 15 },
+            {
+              "text": "Swap it for a proper matching teddy eye",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tie a tiny paper tag on his arm: \"Captain, new address\"",
+            "points": 10
+          },
+          { "text": "Pop him in a bag", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "He reads the tag and snorts with laughter. \"New address. He's got his own mail now.\" He squeezes Captain, then holds him out at arm's length, very serious. \"Right, Captain. Pirates don't cry.\" He is definitely crying a bit.",
+        "moved": "\"He's still got his button. Still a pirate. Mum's going to love this.\"",
+        "content": "\"Look at him, all plumped up. Sam doesn't stand a chance.\"",
+        "so_so": "\"He's fixed... the button feels a bit stiff. He'll loosen up. We both will.\"",
+        "disappointed": "He sees the new matching eye. \"Oh. He looks... normal.\" A pause. \"He's not a pirate anymore.\" He tucks Captain under his arm anyway. \"Don't worry, mate. I'll tell Sam the story.\""
+      }
+    },
+    {
+      "id": "teddy_02",
+      "object": "teddy",
+      "culture": "English",
+      "title": "Charlotte and Mr Biscuit",
+      "customer": {
+        "name": "Charlotte",
+        "age": 38,
+        "about": "mum, came straight from visiting her little girl in the children's hospital. Talks calmly and quickly, like someone who's learned to hold it together.",
+        "look": { "hair": "long", "skin": "fair" }
+      },
+      "wish": "make Mr Biscuit clean, safe and soft, like new, so the hospital lets Poppy keep him.",
+      "story": [
+        "\"Hi. Sorry, I only have a few minutes. I need to get back to the hospital soon.\"",
+        "\"This is Mr Biscuit. He belongs to my daughter, Poppy. She's six. Poppy is staying in the children's hospital for a few months. She's having treatment there.\"",
+        "\"She's very brave. Much braver than me. She's had more needles this month than I've had in my whole life. Every time, she holds Mr Biscuit's paw and counts to ten.\"",
+        "\"Yesterday I was carrying him from the car to her room, and I dropped him in a big muddy puddle. The nurses said he must be properly clean before he can go back on the ward, because of germs.\"",
+        "\"Poppy hasn't slept well since. She keeps asking me, 'Is Mr Biscuit having a bath?' I told her he's at the teddy spa.\"",
+        "\"His ear is also ripped, and he's gone a bit floppy. Honestly, she would love him in any state.\"",
+        "She looks at the bear, and for the first time her voice shakes. \"I just want one thing in her hospital room to feel like home.\""
+      ],
+      "damages": [
+        {
+          "part": "The fur",
+          "problem": "covered in car park mud.",
+          "choices": [
+            {
+              "text": "Wash him gently with mild soap, rinse well and dry slowly",
+              "tools": ["mild_soap"],
+              "points": 30
+            },
+            {
+              "text": "Wipe the mud off the surface",
+              "tools": [],
+              "points": 15
+            },
+            {
+              "text": "Put him through a hot machine wash",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The ear",
+          "problem": "torn at the top.",
+          "choices": [
+            {
+              "text": "Stitch it closed with small, neat stitches",
+              "tools": ["needle_thread"],
+              "points": 30
+            },
+            { "text": "Stick it with fabric glue", "tools": [], "points": 15 },
+            {
+              "text": "Hold it together with a safety pin",
+              "tools": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "part": "The stuffing",
+          "problem": "floppy, some of it lost.",
+          "choices": [
+            {
+              "text": "Refill him with fresh, clean stuffing",
+              "tools": ["stuffing"],
+              "points": 30
+            },
+            {
+              "text": "Push the old stuffing back in place",
+              "tools": ["stuffing"],
+              "points": 15
+            },
+            { "text": "Leave him floppy", "tools": [], "points": 0 }
+          ]
+        }
+      ],
+      "finishing_touch": {
+        "choices": [
+          {
+            "text": "Tie a tiny bandage on Mr Biscuit's arm, like Poppy's",
+            "points": 10
+          },
+          { "text": "Pop him in a clean bag", "points": 0 }
+        ]
+      },
+      "endings": {
+        "overjoyed": "She sees the tiny bandage on his arm and stops. \"Oh. Oh, she's going to love that. They match.\" She holds him to her face. \"He smells clean. He smells like a teddy spa.\" She laughs properly, for the first time.",
+        "moved": "\"He's perfect. Soft and clean and safe. Thank you for looking after him like he's someone.\"",
+        "content": "\"Lovely, he's clean. The nurses will let him in now. Thank you.\"",
+        "so_so": "\"He's clean, but still a bit floppy. Poppy won't mind. She likes him floppy, actually.\"",
+        "disappointed": "He's shrunk a little from the hot wash, and his fur is stiff. She holds him quietly. \"He's smaller.\" Then she nods. \"She'll still know him. She'd know him anywhere. Thank you.\""
+      }
+    }
+  ]
+}
